@@ -1,0 +1,2539 @@
+<!doctype html>
+<html lang="en" class="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrophysiology × Electromagnetism — Interactive Study Guide 電生理電磁學互動學習指南</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --paper:#F3E9D5; --paper2:#FBF6EA; --paper3:#F7EFDD;
+  --ink:#3A322A; --ink2:#7A6E5A; --ink3:#9A8B72;
+  --line:#D9C7A2; --line2:#E7DABB;
+  --accent:#B0741A; --accent2:#B5482E; --teal:#2F7A63;
+  --note:#FBE7A6; --noteB:#E4C05E; --noteSh:#EBD9A2;
+  --c-pot:#A6478A; --c-charge:#C1491C; --c-current:#946200; --c-field:#0A6BB0; --c-dist:#0B7A5C; --c-med:#6A5A44;
+  --sh:0 1px 0 rgba(120,100,60,.10);
+  --sansUI:'Nunito Sans',system-ui,sans-serif; --serif:'Lora',Georgia,serif; --hand:'Caveat',cursive;
+}
+html[data-theme="dark"]{
+  --paper:#221D18; --paper2:#2C2620; --paper3:#282019;
+  --ink:#ECE2CF; --ink2:#B4A588; --ink3:#8C7F68;
+  --line:#463B2E; --line2:#3A3025;
+  --accent:#E3A94B; --accent2:#E4805F; --teal:#5DC2A2;
+  --note:#4A3F1E; --noteB:#7A672E; --noteSh:#332B14;
+  --c-pot:#E79BC6; --c-charge:#F0997B; --c-current:#EAB44C; --c-field:#7FB8E6; --c-dist:#5DCAA5; --c-med:#C8B79A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.75}
+a{color:var(--teal)}
+h1,h2,h3,h4{font-weight:600;line-height:1.25}
+/* ---- colorized quantities ---- */
+.cq-pot{color:var(--c-pot)}.cq-charge{color:var(--c-charge)}.cq-current{color:var(--c-current)}
+.cq-field{color:var(--c-field)}.cq-dist{color:var(--c-dist)}.cq-med{color:var(--c-med)}
+.prose .cq-pot,.prose .cq-charge,.prose .cq-current,.prose .cq-field,.prose .cq-dist,.prose .cq-med,
+.def .cq-pot,.def .cq-charge,.def .cq-current,.def .cq-field,.def .cq-dist,.def .cq-med{font-weight:600}
+html.mono .cq-pot,html.mono .cq-charge,html.mono .cq-current,html.mono .cq-field,html.mono .cq-dist,html.mono .cq-med{color:var(--ink)!important}
+/* ---- top bar ---- */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;
+  background:var(--paper2);border-bottom:1px solid var(--line);font-family:var(--sansUI)}
+.brand{font-family:var(--hand);font-size:23px;color:var(--accent);white-space:nowrap;line-height:1}
+.brand small{display:block;font-family:var(--sansUI);font-size:10.5px;color:var(--ink2);letter-spacing:.02em}
+.tb-spacer{flex:1}
+.search{position:relative}
+.search input{font-family:var(--sansUI);font-size:13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+  border-radius:20px;padding:7px 12px 7px 30px;width:170px;outline:none}
+.search input:focus{border-color:var(--accent);width:210px}
+.search svg{position:absolute;left:10px;top:8px;color:var(--ink3)}
+.btn{font-family:var(--sansUI);font-size:12.5px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+  border-radius:18px;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn .pip{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+html.mono .btn.color .pip{background:var(--ink3)}
+.progwrap{display:flex;align-items:center;gap:7px;font-family:var(--sansUI);font-size:11.5px;color:var(--ink2)}
+.progwrap .track{width:74px;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.progwrap .fill{height:100%;width:0;background:var(--teal);transition:width .3s}
+.menuBtn{display:none}
+/* ---- layout ---- */
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr)}
+.sidebar{position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;background:var(--paper3);
+  border-right:1px solid var(--line);padding:14px 10px 40px;font-family:var(--sansUI)}
+.nav-mod{margin-top:8px}
+.nav-mod>.nm-head{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--ink);
+  padding:7px 8px;border-radius:8px;cursor:pointer}
+.nav-mod>.nm-head:hover{background:var(--paper)}
+.nm-num{font-family:var(--hand);font-size:17px;color:var(--accent)}
+.nm-badge{margin-left:auto;font-size:10px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1px 7px}
+.nav-sub{margin:2px 0 6px;padding-left:6px}
+.nav-sub a{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink2);font-size:12.5px;
+  padding:5px 8px 5px 22px;border-radius:7px;border-left:2px solid transparent}
+.nav-sub a:hover{background:var(--paper);color:var(--ink)}
+.nav-sub a.active{background:var(--paper);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav-flat a{display:block;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;padding:8px;border-radius:8px}
+.nav-flat a:hover{background:var(--paper)}
+/* ---- main ---- */
+main{padding:0 clamp(16px,4vw,54px) 120px;max-width:900px}
+section{padding-top:34px}
+.sec-tag{font-family:var(--sansUI);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1.title{font-family:var(--hand);font-size:clamp(34px,6vw,52px);color:var(--ink);margin:.1em 0 .05em;font-weight:700}
+h2.mtitle{font-family:var(--hand);font-size:clamp(28px,5vw,40px);color:var(--accent);margin:.15em 0 .1em}
+h2.mtitle .zh{display:block;font-family:var(--serif);font-size:16px;color:var(--ink2);font-style:italic;font-weight:400}
+h3.day{font-family:var(--hand);font-size:29px;color:var(--ink);margin:.6em 0 .1em;border-bottom:2px dotted var(--line);padding-bottom:4px}
+h3.day .zh{font-family:var(--serif);font-size:14px;color:var(--teal);font-style:italic;font-weight:400;margin-left:8px}
+h4.ct{font-size:18px;color:var(--ink);margin:1.3em 0 .3em}
+.prose{margin:.7em 0}
+.lead{font-size:18px;color:var(--ink)}
+.muted{color:var(--ink2)}
+.reading{font-family:var(--sansUI);font-size:12.5px;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 11px;display:inline-block;margin:.4em 0}
+/* ---- term tooltip ---- */
+.term{border-bottom:1.5px dotted var(--accent);cursor:help;position:relative}
+.term>.zhk{color:var(--accent);font-size:.72em;margin-left:2px;font-style:normal;vertical-align:.15em}
+.term .tip{position:absolute;left:0;bottom:135%;min-width:150px;max-width:250px;background:var(--ink);color:var(--paper);
+  font-family:var(--sansUI);font-size:12px;line-height:1.5;font-weight:400;padding:7px 10px;border-radius:8px;
+  opacity:0;transform:translateY(5px);transition:.14s;pointer-events:none;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.term .tip b{color:var(--note)}
+.term:hover .tip,.term:focus .tip{opacity:1;transform:translateY(0)}
+/* ---- concept card ---- */
+.concept{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:var(--sh)}
+.eq{background:var(--paper3);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto}
+.eq .katex{font-size:1.15em}
+.eqlbl{font-family:var(--sansUI);font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:var(--sansUI);font-size:11.5px;padding:3px 9px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.chip b{font-weight:700}
+.def{margin:.5em 0}
+/* dual source */
+.dual{margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dual .tabs{display:flex;font-family:var(--sansUI);border-bottom:1px solid var(--line)}
+.dual .tabs button{flex:1;border:0;background:var(--paper3);color:var(--ink2);font-size:12.5px;font-weight:700;padding:8px 6px;cursor:pointer;border-right:1px solid var(--line)}
+.dual .tabs button:last-child{border-right:0}
+.dual .tabs button.on{background:var(--ink);color:var(--paper)}
+.dual .pane{display:none;padding:13px 15px;background:var(--paper2)}
+.dual .pane.on{display:block}
+.dual .who{font-family:var(--sansUI);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin-bottom:5px}
+.zhq{font-size:14.5px;color:var(--ink);background:var(--paper3);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:9px 12px;margin:10px 0}
+.zhq .cap{display:block;font-family:var(--sansUI);font-size:11.5px;color:var(--ink2);margin-top:5px}
+.cite{font-family:var(--sansUI);font-size:11.5px;color:var(--ink2);font-style:italic;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+/* callouts */
+.note{background:var(--note);border:1px solid var(--noteB);border-radius:12px;padding:11px 15px;margin:16px 0;
+  box-shadow:3px 4px 0 var(--noteSh);transform:rotate(-.4deg)}
+.note .lbl{font-family:var(--hand);font-size:18px;color:var(--accent2);display:block;margin-bottom:1px}
+.note .txt{font-size:15px;font-weight:500}
+.analogy{background:var(--paper3);border:1px dashed var(--line);border-radius:12px;padding:11px 15px;margin:14px 0}
+.analogy .lbl{font-family:var(--hand);font-size:19px;color:var(--teal)}
+.refcard{background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:12px 15px;margin:14px 0}
+.refcard .k{font-family:var(--sansUI);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);font-weight:700}
+/* checkpoint */
+.check{background:var(--paper2);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:16px 0}
+.check h4{font-family:var(--hand);font-size:20px;color:var(--accent);margin:0 0 6px}
+.check label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;padding:4px 0;cursor:pointer;font-family:var(--sansUI)}
+.check input{margin-top:3px;width:15px;height:15px;accent-color:var(--teal);flex:none}
+.check label.done span{text-decoration:line-through;color:var(--ink3)}
+/* tables */
+table.nb{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--sansUI);font-size:13.5px;background:var(--paper2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.nb th{background:var(--paper3);text-align:left;padding:8px 11px;color:var(--ink);border-bottom:1px solid var(--line);font-weight:700}
+table.nb td{padding:8px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.nb tr:last-child td{border-bottom:0}
+/* figures / diagrams */
+.fig{margin:14px 0;text-align:center}
+.fig canvas{width:100%;max-width:560px;height:280px;background:var(--paper3);border:1px solid var(--line);border-radius:12px;display:block;margin:0 auto}
+.fig figcaption{font-family:var(--sansUI);font-size:12px;color:var(--ink2);margin-top:6px}
+.fig .ctrls{margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* ---- interactive simulation cards ---- */
+.sim-card{background:var(--paper3);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;box-shadow:var(--sh)}
+.sim-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.sim-title{font-family:var(--hand);font-size:21px;color:var(--accent);font-weight:700;line-height:1.15}
+.sim-title small{display:block;font-family:var(--sansUI);font-size:11.5px;color:var(--ink2);font-weight:600;margin-top:2px}
+.sim-badge{font-family:var(--sansUI);font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);color:var(--teal)}
+.sim-canvas-wrap{position:relative;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.sim-canvas{width:100%;height:290px;display:block;touch-action:none}
+.sim-canvas.tall{height:330px}
+.sim-canvas.xtall{height:420px}
+.sim-canvas.short{height:240px}
+/* ---- bilingual toggle (default EN, switchable to 繁中) ---- */
+html:not([data-lang="zh"]) .lang-zh{display:none!important}
+html[data-lang="zh"] .lang-en{display:none!important}
+html[data-lang="zh"] body{font-family:'Nunito Sans','PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;line-height:1.82}
+.sim-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-top:12px;font-family:var(--sansUI);font-size:12.5px}
+.sim-ctrl{display:flex;flex-direction:column;gap:4px}
+.sim-ctrl label{display:flex;justify-content:space-between;align-items:center;color:var(--ink2);font-weight:600}
+.sim-ctrl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sim-ctrl input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;margin:2px 0}
+.sim-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper2)}
+.seg button{border:0;background:transparent;color:var(--ink2);font-family:var(--sansUI);font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--teal);color:#fff}
+.sim-readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-family:var(--sansUI);font-size:12px}
+.stat-pill{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.stat-pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stat-pill.good b{color:var(--teal)}
+.stat-pill.warn b{color:var(--accent)}
+.stat-pill.bad b{color:var(--accent2)}
+.sim-note{font-family:var(--sansUI);font-size:11.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+pre.ascii{background:var(--paper3);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.35;color:var(--ink)}
+mark{background:var(--note);color:var(--ink);padding:0 2px;border-radius:3px}
+.home-hero{padding-top:40px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:.1em 0 .3em;font-size:16px}
+.card .n{font-family:var(--hand);font-size:26px;color:var(--accent)}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-family:var(--sansUI);font-size:12px;color:var(--ink2)}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:54px;width:280px;z-index:35;transform:translateX(-104%);transition:transform .2s;box-shadow:6px 0 24px rgba(0,0,0,.18)}
+  .sidebar.open{transform:translateX(0)}
+  .menuBtn{display:inline-flex}
+  .search input{width:120px}
+  .search input:focus{width:150px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="btn menuBtn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="brand">EP × EM<small>電生理 × 電磁學 · study guide</small></div>
+  <div class="tb-spacer"></div>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+    <input id="search" type="search" placeholder="Filter sections…" aria-label="Filter sections">
+  </div>
+  <div class="progwrap" title="Overall progress"><span>Progress</span><span class="track"><span class="fill" id="progFill"></span></span><span id="progPct">0%</span></div>
+  <button class="btn color" id="colorBtn" title="Toggle equation colouring"><span class="pip"></span><span id="colorTxt">Colour on</span></button>
+  <button class="btn" id="themeBtn" title="Toggle light / dark">◐ <span id="themeTxt">Dark</span></button>
+  <button class="btn" id="langBtn" title="Switch language 切換顯示語言">文 <span id="langTxt">繁中</span></button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-flat"><a href="#home">◇ Home 首頁</a></div>
+
+    <div class="nav-mod">
+      <div class="nm-head" data-mod="m0"><span class="nm-num">0</span> Vector Calculus <span class="nm-badge" id="badge-m0">0/4</span></div>
+      <div class="nav-sub">
+        <a href="#m0-intro">Introduction 導論</a>
+        <a href="#m0-grad">Gradient 梯度 ∇φ</a>
+        <a href="#m0-div">Divergence 散度 ∇·E</a>
+        <a href="#m0-curl">Curl 旋度 ∇×E</a>
+      </div>
+    </div>
+
+    <div class="nav-mod">
+      <div class="nm-head" data-mod="m1"><span class="nm-num">1</span> Electrode Physics <span class="nm-badge" id="badge-m1">0/4</span></div>
+      <div class="nav-sub">
+        <a href="#m1-intro">Introduction 導論</a>
+        <a href="#m1-d1">Day 1 · Sea of Electrons</a>
+        <a href="#m1-d2">Day 2 · The Sponge</a>
+        <a href="#m1-d3">Day 3 · The Gatekeeper</a>
+        <a href="#m1-d4">Day 4 · 1 kHz Standard</a>
+        <a href="#m1-sum">Summary 總結</a>
+        <a href="#m1-gr">Griffiths §2.5 Conductors</a>
+      </div>
+    </div>
+
+    <div class="nav-mod">
+      <div class="nm-head" data-mod="m2"><span class="nm-num">2</span> Volume Conduction <span class="nm-badge" id="badge-m2">0/4</span></div>
+      <div class="nav-sub">
+        <a href="#m2-intro">Introduction 導論</a>
+        <a href="#m2-d1">Day 1 · Current Density</a>
+        <a href="#m2-d2">Day 2 · The Ripple Effect</a>
+        <a href="#m2-d3">Day 3 · Anisotropy</a>
+        <a href="#m2-d4">Day 4 · Listening Sphere</a>
+        <a href="#m2-sum">Summary 總結</a>
+        <a href="#m2-gr">Griffiths §2.3 Potential</a>
+      </div>
+    </div>
+
+    <div class="nav-mod">
+      <div class="nm-head" data-mod="m3"><span class="nm-num">3</span> Monopoles &amp; Dipoles <span class="nm-badge" id="badge-m3">0/4</span></div>
+      <div class="nav-sub">
+        <a href="#m3-intro">Introduction 導論</a>
+        <a href="#m3-d1">Day 1 · The Monopole</a>
+        <a href="#m3-d2">Day 2 · The Dipole</a>
+        <a href="#m3-d3">Day 3 · AP as a Dipole</a>
+        <a href="#m3-d4">Day 4 · Distance Test</a>
+        <a href="#m3-sum">Summary 總結</a>
+        <a href="#m3-gr">Griffiths §3.4 Multipole</a>
+      </div>
+    </div>
+
+    <div class="nav-mod">
+      <div class="nm-head" data-mod="m4"><span class="nm-num">4</span> Noise &amp; Transport <span class="nm-badge" id="badge-m4">0/4</span></div>
+      <div class="nav-sub">
+        <a href="#m4-intro">Introduction 導論</a>
+        <a href="#m4-d1">Day 1 · The Loop is the Enemy</a>
+        <a href="#m4-d2">Day 2 · Twisted Pairs</a>
+        <a href="#m4-d3">Day 3 · The Cable is a Spring</a>
+        <a href="#m4-d4">Day 4 · Cost of Filters</a>
+        <a href="#m4-sum">Summary 總結</a>
+        <a href="#m4-gr">Griffiths §7.2 Induction</a>
+      </div>
+    </div>
+
+    <div class="nav-flat" style="margin-top:10px">
+      <a href="#glossary">▤ Glossary 術語表</a>
+      <a href="#refs">▤ References 參考文獻</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="home" class="home-hero">
+      <div class="sec-tag"><span class="lang-en">Interactive study guide</span><span class="lang-zh">互動式物理學習指南</span></div>
+      <h1 class="title"><span class="lang-en">The Physics of Neural Recording</span><span class="lang-zh">神經電生理紀錄的電磁學物理</span></h1>
+      <p class="lead"><span class="lang-en">A five-module tour from vector calculus to electromagnetism, built for an electrophysiologist. English text with Traditional Chinese (繁體中文) term glosses, colour-coded equations paired with plain-English definitions, and both <b>Griffiths</b> (formal) and <b>Feynman</b> (intuitive) takes on the same idea.</span><span class="lang-zh">專為電生理研究人員設計的五模組物理指南，從向量微積分一路串接到電磁學核心概念。每個公式都搭配色彩編碼的直白物理定義，並同時收錄 <b>Griffiths</b>（嚴謹推導）與 <b>Feynman</b>（物理直覺）雙重視角，加上即時互動實驗室。</span></p>
+      <div class="grid2">
+        <div class="card"><div class="n">0</div><h4>Vector Calculus 向量微積分</h4><p class="muted"><span class="lang-en">Gradient, divergence, curl — the grammar of every field equation, with animated vector fields.</span><span class="lang-zh">梯度、散度、旋度——所有場方程式的文法基礎，搭配動態向量場視覺化。</span></p></div>
+        <div class="card"><div class="n">1</div><h4>Electrode Physics 電極物理</h4><p class="muted"><span class="lang-en">Conductors, capacitance, and impedance: why a rough surface makes a better sensor.</span><span class="lang-zh">導體、電容與阻抗：為什麼粗糙的碎形表面能打造出更好的神經電極感測器。</span></p></div>
+        <div class="card"><div class="n">2</div><h4>Volume Conduction 體積傳導</h4><p class="muted"><span class="lang-en">The brain as a conductive ocean, not a circuit board.</span><span class="lang-zh">把大腦視為立體的「導電海洋」，而不是平面電路板。</span></p></div>
+        <div class="card"><div class="n">3</div><h4>Monopoles &amp; Dipoles 單極子與偶極子</h4><p class="muted"><span class="lang-en">Why spikes are local whispers and LFP is a broadcast.</span><span class="lang-zh">為什麼動作電位（Spike）像局部耳語，而局部場電位（LFP）像全場廣播。</span></p></div>
+        <div class="card"><div class="n">4</div><h4>Noise &amp; Transport 雜訊與傳輸</h4><p class="muted"><span class="lang-en">Faraday's law, twisted pairs, and transmission lines in the rig.</span><span class="lang-zh">法拉第感應定律、雙絞線消磁、傳輸線反射與濾波器相位偏移的實戰物理。</span></p></div>
+      </div>
+      <h4 class="ct"><span class="lang-en">How the colour key works</span><span class="lang-zh">色彩編碼規則說明</span></h4>
+      <p class="prose"><span class="lang-en">Each physical quantity keeps <b>one colour</b> everywhere in this guide, and the same colour tags the matching word in the plain-English definition — so your eye can bounce between symbol and meaning. The palette is colour-blind-safe (Okabe–Ito). Prefer plain black? Hit <b>Colour on/off</b> in the top bar.</span><span class="lang-zh">本指南中每種物理量都固定使用<b>同一種顏色</b>，並在文字定義中以相同顏色標記對應名詞，讓你的視線能在數學符號與物理意義間快速對應。色票採用色盲友善的 Okabe–Ito 配色；若偏好純黑白，可點擊上方列 <b>Colour on/off</b> 切換。</span></p>
+      <div class="legend">
+        <span class="chip"><b class="cq-pot">■</b> potential 電位 — V, φ, ℰ</span>
+        <span class="chip"><b class="cq-charge">■</b> charge 電荷 — q, Q, p</span>
+        <span class="chip"><b class="cq-current">■</b> current 電流 — I, J</span>
+        <span class="chip"><b class="cq-field">■</b> field / flux 場・通量 — E, B, Φ</span>
+        <span class="chip"><b class="cq-dist">■</b> distance / area 距離・面積 — r, d, A</span>
+        <span class="chip"><b class="cq-med">■</b> medium const. 介質常數 — ε, σ, C, ω</span>
+      </div>
+      <p class="muted" style="font-size:13px"><span class="lang-en">Tip: hover any <span class="term">dotted term<span class="zhk">虛線術語</span><span class="tip"><b>虛線術語</b> — hover shows the Traditional Chinese gloss.</span></span> for its 繁體中文 gloss. Your checkbox progress is saved in this browser.</span><span class="lang-zh">提示：將滑鼠停留在任何<span class="term">虛線術語<span class="tip"><b>虛線術語</b> — 懸停可查看專有名詞解釋。</span></span>上可查看詞彙解釋。你的檢核點勾選進度會自動儲存在本機瀏覽器中。</span></p>
+    </section>
+
+    <section id="m0-intro">
+      <div class="sec-tag"><span class="lang-en">Module 0 · Foundations</span><span class="lang-zh">模組 0 · 數學基礎</span></div>
+      <h2 class="mtitle">Vector Calculus<span class="zh">向量微積分 — the language of fields</span></h2>
+      <p class="lead"><span class="lang-en">Every equation in the next four modules is written in one alphabet: <b>gradient</b>, <b>divergence</b>, and <b>curl</b>. You do not need to <i>compute</i> them by hand — you need to <i>read</i> them, the way you read a word without spelling it out. This module builds that fluency, with vector fields you can watch move.</span><span class="lang-zh">接下來四個模組的每一條方程式，都只用同一套字母寫成：<b>梯度（gradient）</b>、<b>散度（divergence）</b>與<b>旋度（curl）</b>。你不需要手算它們——你需要的是「看懂」它們，就像讀一個單字而不用逐字母拼讀一樣。這個模組透過動態向量場幫你建立這種直覺。</span></p>
+      <p class="prose"><span class="lang-en">The single operator behind all three is <b>del</b>, written \(\nabla\) — a symbolic vector of partial derivatives \(\nabla=(\partial/\partial x,\ \partial/\partial y,\ \partial/\partial z)\). Point it at a scalar and you get a gradient; dot it into a vector field and you get divergence; cross it and you get curl. Three questions, one symbol.</span><span class="lang-zh">這三者背後都是同一個算子 <b>del（\(\nabla\)）</b>——一個由偏微分組成的符號向量 \(\nabla=(\partial/\partial x,\ \partial/\partial y,\ \partial/\partial z)\)。作用在純量場上得到梯度；與向量場內積得到散度；外積則得到旋度。三個物理問題，同一個符號。</span></p>
+      <div class="legend">
+        <span class="chip">∇φ &rarr; <b>steepest climb</b></span>
+        <span class="chip">∇·E &rarr; <b>source or sink</b></span>
+        <span class="chip">∇×E &rarr; <b>does it rotate</b></span>
+      </div>
+      <p class="muted" style="font-size:13px">Integrated from your <code>vector_calculus_learning_tool.jsx</code>. The moving dots trace the direction a test particle would drift; the faint arrows are the field vectors themselves.</p>
+    </section>
+
+    <section id="m0-grad">
+      <h3 class="day">Gradient<span class="zh">梯度 · ∇φ · "del phi" / "grad phi"</span></h3>
+      <div class="concept">
+        <div class="eqlbl">Key equation in EM</div>
+        <div class="eq">$$\htmlClass{cq-field}{\vec E} \;=\; -\,\nabla\,\htmlClass{cq-pot}{\varphi}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-field">■</b> E — the electric field 電場</span>
+          <span class="chip"><b class="cq-pot">■</b> φ — the electric potential 電位</span>
+        </div>
+        <p class="def prose"><span class="lang-en">The <span class="cq-field">field</span> points in the direction the <span class="cq-pot">potential</span> falls fastest, and its length is how steep that fall is. The minus sign is the whole story: charges roll <i>downhill</i> in potential, so <span class="cq-field">E</span> points opposite to the uphill gradient of <span class="cq-pot">φ</span>.</span><span class="lang-zh"><span class="cq-field">電場</span>指向<span class="cq-pot">電位</span>下降最快的方向，其長度代表坡度有多陡。公式裡的負號就是全部關鍵：正電荷會沿著電位「滾下山坡」，所以 <span class="cq-field">E</span> 的方向正好與指向上坡的 <span class="cq-pot">φ</span> 梯度相反。</span></p>
+        <p class="prose"><span class="lang-en">Expanded, the gradient is just the three slopes stacked into a vector: \(\nabla\htmlClass{cq-pot}{\varphi}=\big(\partial\varphi/\partial x,\ \partial\varphi/\partial y,\ \partial\varphi/\partial z\big)\).</span><span class="lang-zh">展開來看，梯度只是把三個空間方向的坡度疊成一個向量：\(\nabla\htmlClass{cq-pot}{\varphi}=\big(\partial\varphi/\partial x,\ \partial\varphi/\partial y,\ \partial\varphi/\partial z\big)\)。</span></p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a <span class="term">contour map<span class="zhk">等高線圖</span><span class="tip"><b>等高線圖</b> — lines of equal height (here, equal potential).</span></span>. Potential \(\varphi\) is the altitude; \(\nabla\varphi\) is the arrow perpendicular to the contours pointing straight uphill. Water — and positive charge — flows the other way, down \(-\nabla\varphi\).</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 一張<span class="term">等高線圖<span class="tip"><b>等高線圖</b> — 高度（此處為電位）相同的連線。</span></span>。電位 \(\varphi\) 就是海拔高度；\(\nabla\varphi\) 是垂直於等高線、筆直指向上坡的箭頭。水流——以及正電荷——則往反方向流下坡，也就是沿著 \(-\nabla\varphi\)。</span></div>
+        <figure class="fig">
+          <canvas class="vfield" data-type="gradient" aria-label="Animated gradient field with equipotential contour lines: arrows perpendicular to contours, longer and faster where slope is steeper"></canvas>
+          <div class="ctrls"><button class="btn" type="button" data-toggle="gradsign">Show ∇φ (uphill 梯度) instead</button></div>
+          <figcaption><span class="lang-en">Equipotential contours of a central potential peak \(\varphi(r)\). Arrows are perpendicular to the contours and scaled by slope \(|\nabla\varphi|\) — <b>steeper slope &rarr; longer arrows &amp; faster drift</b>. Toggle between \(\vec E=-\nabla\varphi\) (downhill) and \(\nabla\varphi\) (uphill).</span><span class="lang-zh">中心電位山峰 \(\varphi(r)\) 的等電位線（等高線）。箭頭垂直於等高線且長度依真實坡度 \(|\nabla\varphi|\) 縮放——<b>坡度越陡，箭頭越長、粒子漂移越快</b>。可切換檢視 \(\vec E=-\nabla\varphi\)（下坡電場）與 \(\nabla\varphi\)（上坡梯度）。</span></figcaption>
+        </figure>
+        <div class="note"><span class="lbl">Memory hook 記憶口訣</span><span class="txt">梯度 = 指向上坡的箭頭 &nbsp;·&nbsp; gradient points uphill; the field is the downhill of it.</span></div>
+        <h4 class="ct">In the rig 電生理應用</h4>
+        <p class="prose"><span class="lang-en">A neuron sets up a potential landscape \(\varphi(\vec r)\) in tissue. The gradient tells your electrode the <b>field</b> it sits in — and why a 50&nbsp;µm move changes the recorded amplitude so much: you are climbing or descending the potential hill. Spike amplitude vs. electrode position <i>is</i> a gradient measurement.</span><span class="lang-zh">神經元會在腦組織中建立一個電位地形 \(\varphi(\vec r)\)。梯度告訴你電極所處位置的<b>電場</b>——這也是為什麼電極只要移動 50 µm，錄到的振幅就會大幅改變：你正在攀爬或走下這座電位山丘。量測 Spike 振幅隨電極位置的變化，本質上就是在量測梯度。</span></p>
+        <div class="check">
+          <h4>Checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m0" id="m0-c1"><span><span class="lang-en">I can read \(\vec E=-\nabla\varphi\) aloud and say what the minus sign does.</span><span class="lang-zh">我能唸出 \(\vec E=-\nabla\varphi\) 並解釋其中負號的物理意義。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m0-div">
+      <h3 class="day">Divergence<span class="zh">散度 · ∇·E · "div E" / "del dot E"</span></h3>
+      <div class="concept">
+        <div class="eqlbl">Key equation in EM (Gauss's law)</div>
+        <div class="eq">$$\nabla\cdot\htmlClass{cq-field}{\vec E} \;=\; \dfrac{\htmlClass{cq-charge}{\rho}}{\htmlClass{cq-med}{\varepsilon_0}}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-field">■</b> E — electric field 電場</span>
+          <span class="chip"><b class="cq-charge">■</b> ρ — charge density 電荷密度</span>
+          <span class="chip"><b class="cq-med">■</b> ε₀ — permittivity 介電常數</span>
+        </div>
+        <p class="def prose"><span class="lang-en">Divergence measures how much more <span class="cq-field">field</span> flows <i>out</i> of a point than in. Gauss's law says that net outflow is set entirely by the <span class="cq-charge">charge</span> sitting there (scaled by <span class="cq-med">ε₀</span>): positive charge is a <b>source</b> (field springs outward), negative charge is a <b>sink</b> (field converges in), empty space has zero divergence — whatever flows in flows out.</span><span class="lang-zh">散度衡量某一點「流出比流入多多少」<span class="cq-field">場線</span>。高斯定律指出，這份淨流出量完全由該處的<span class="cq-charge">電荷密度</span>決定（除以 <span class="cq-med">ε₀</span>）：正電荷是<b>源（source）</b>（場線向外噴發），負電荷是<b>匯（sink）</b>（場線向內匯聚），而沒有電荷的空間散度為零——流進多少就流出多少。</span></p>
+        <p class="prose">Expanded: \(\nabla\cdot\htmlClass{cq-field}{\vec E}=\partial E_x/\partial x+\partial E_y/\partial y+\partial E_z/\partial z\).</p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a tap and a drain. A point with positive divergence is a tap spraying water outward; negative divergence is a plughole sucking it in; zero divergence is water merely passing through.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 水龍頭與排水孔。正散度就像向外噴水的水龍頭；負散度就像把水吸進去的排水孔；零散度則只是水流經過、沒有增減。</span></div>
+        <figure class="fig">
+          <canvas class="vfield" data-type="divergence" aria-label="Animated divergence field: particles stream outward from a central source"></canvas>
+          <figcaption><span class="lang-en">Start: a <b>source</b> (+) at the centre — dots stream outward. Toggle to a <b>sink</b> (−) and they rush inward.</span><span class="lang-zh">預設：中心為<b>源（+）</b>，粒子向外流出。點擊按鈕切換為<b>匯（−）</b>，粒子改向中心匯聚。</span></figcaption>
+          <div class="ctrls"><button class="btn" data-toggle="srcsink">Show a sink (−) 匯</button></div>
+        </figure>
+        <div class="note"><span class="lbl">Memory hook 記憶口訣</span><span class="txt">散度 = 流出比流入多多少 &nbsp;·&nbsp; divergence = net outflow at a point.</span></div>
+        <h4 class="ct">In the rig 電生理應用</h4>
+        <p class="prose"><span class="lang-en">During an action potential, open Na⁺ channels pull current <i>in</i> (a sink, \(\nabla\!\cdot\!\vec J<0\)) while neighbouring membrane pushes current <i>out</i> (a source). Current-source-density (CSD) analysis is literally a divergence of the recorded field, mapping where charge enters and leaves the tissue.</span><span class="lang-zh">動作電位發生時，打開的 Na⁺ 通道會將電流往細胞內拉（成為電流匯，\(\nabla\!\cdot\!\vec J<0\)），而鄰近細胞膜則將電流往外推（成為電流源）。電流源密度（CSD）分析本質上就是對紀錄到的電場取散度，用來定位電流進出組織的位置。</span></p>
+        <div class="check">
+          <h4>Checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m0" id="m0-c2"><span><span class="lang-en">I can point at a source vs. a sink and say the sign of the divergence.</span><span class="lang-zh">我能分辨場中的「源」與「匯」，並說出對應散度的正負號。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m0-curl">
+      <h3 class="day">Curl<span class="zh">旋度 · ∇×E · "curl E" / "del cross E"</span></h3>
+      <div class="concept">
+        <div class="eqlbl">Key equation in EM (Faraday's law)</div>
+        <div class="eq">$$\nabla\times\htmlClass{cq-field}{\vec E} \;=\; -\,\dfrac{\partial \htmlClass{cq-field}{\vec B}}{\partial t}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-field">■</b> E — electric field 電場</span>
+          <span class="chip"><b class="cq-field">■</b> B — magnetic field 磁場</span>
+        </div>
+        <p class="def prose"><span class="lang-en">Curl measures how much a <span class="cq-field">field</span> circulates around a point — drop a tiny paddle-wheel in and ask whether it spins. Faraday's law says a <span class="cq-field">changing magnetic field</span> wraps a circulating <span class="cq-field">electric field</span> around itself. A static electrostatic field has zero curl (it is conservative); an <i>induced</i> field does not.</span><span class="lang-zh">旋度衡量<span class="cq-field">場</span>在某一點周圍旋轉的程度——放進一個微型小風車，看它會不會自轉。法拉第定律指出，<span class="cq-field">隨時間變化的磁場</span>會在周圍感應出打轉的<span class="cq-field">電場</span>。靜電場的旋度為零（保守場），但<b>感應電場</b>的旋度不為零。</span></p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a whirlpool. In a field with curl, a little paper boat spins in place; the right-hand rule gives the spin axis, and the magnitude gives how hard it turns.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 一個漩渦。在有旋度的場中，小紙船會原地旋轉；右手定則決定轉軸方向，大小則代表轉動的力道。</span></div>
+        <figure class="fig">
+          <canvas class="vfield" data-type="curl" aria-label="Animated curl field: particles circulate around the centre"></canvas>
+          <figcaption><span class="lang-en">A circulating (induced) field — dots orbit the centre. This is the field a changing \( \vec B\) drives around itself.</span><span class="lang-zh">打轉的感應向量場——粒子繞著中心旋轉。這正是隨時間變化的磁場 \(\vec B\) 在周圍驅動出的感應電場。</span></figcaption>
+        </figure>
+        <div class="note"><span class="lbl">Memory hook 記憶口訣</span><span class="txt">旋度 = 小風車會不會轉 &nbsp;·&nbsp; curl = would a paddle-wheel spin here?</span></div>
+        <h4 class="ct">In the rig 電生理應用</h4>
+        <p class="prose"><span class="lang-en">This equation <i>is</i> your 60&nbsp;Hz problem. Mains wiring makes a changing \(\vec B(t)\); its curl drives a circulating \(\vec E\) that pushes charge around any loop your cables form — hum. Bigger loop, more captured flux, louder noise. That is exactly why Module 4 preaches small loops and twisted pairs.</span><span class="lang-zh">這條方程式就是你實驗室裡 <b>60 Hz 雜訊</b>的罪魁禍首。市電電線會產生交變磁場 \(\vec B(t)\)，它的旋度會在空間中驅動出打轉的電場 \(\vec E\)，推動你訊號線迴路裡的電荷形成交流哼聲。迴路面積越大，捕捉到的磁通量越多，雜訊越嚴重——這正是模組 4 強調縮小迴路與使用雙絞線的原因。</span></p>
+        <div class="check">
+          <h4>Checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m0" id="m0-c3"><span><span class="lang-en">I can explain why a changing B makes a circulating E — and why that is lab noise.</span><span class="lang-zh">我能解釋為什麼變化的磁場 B 會產生打轉的電場 E，以及為何會造成實驗室 60 Hz 雜訊。</span></span></label>
+          <label><input type="checkbox" class="ck" data-mod="m0" id="m0-c4"><span><span class="lang-en">Seeing \(\nabla\), \(\nabla\cdot\), \(\nabla\times\) no longer makes me anxious.</span><span class="lang-zh">看到 \(\nabla\)、\(\nabla\cdot\)、\(\nabla\times\) 時不再感到焦慮，能直接讀出物理意義。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m1-intro">
+      <div class="sec-tag"><span class="lang-en">Module 1 · The sensor</span><span class="lang-zh">模組 1 · 感測器的物理學</span></div>
+      <h2 class="mtitle">Electrode Physics<span class="zh">感測器的物理學 — conductors, capacitance &amp; impedance</span></h2>
+      <p class="lead"><span class="lang-en">An electrode is not just a wire. The moment it enters tissue, a <span class="term">capacitive interface<span class="zhk">電容性介面</span><span class="tip"><b>電容性介面</b> — the metal–electrolyte boundary that stores charge like a capacitor.</span></span> forms between metal and biological fluid — a handshake whose quality sets how well you hear a neuron.</span><span class="lang-zh">電極不只是單純的一根金屬線。在它進入腦組織的那一刻，金屬與組織電解質之間就會形成一個<span class="term">電容性介面<span class="tip"><b>電容性介面</b> — 金屬與電解質交界處，能像電容器一樣儲存電荷。</span></span>——這就像金屬與大腦之間的「握手」，握手品質決定了你能多清楚地聽見神經元的聲音。</span></p>
+      <div class="note"><span class="lbl">The golden rule 黃金法則</span><span class="txt"><span class="lang-en">Rougher surface &rarr; stronger handshake &rarr; lower <span class="cq-med">impedance</span> &rarr; clearer signal.</span><span class="lang-zh">表面越粗糙 &rarr; 握手越緊密 &rarr; <span class="cq-med">阻抗</span>越低 &rarr; 訊號越清晰。</span></span></div>
+      <p class="prose muted" style="font-size:14px"><span class="lang-en">Four days: the nature of a conductor, the meaning of capacitance, the intuition for impedance, and why the lab measures it at 1&nbsp;kHz.</span><span class="lang-zh">四天學習路徑：導體的本質、電容的物理意義、阻抗的直覺，以及為什麼實驗室都用 1 kHz 測量電極阻抗。</span></p>
+    </section>
+
+    <section id="m1-d1">
+      <h3 class="day">Day 1 · The Sea of Electrons<span class="zh">電子之海 — the nature of conductors</span></h3>
+      <span class="reading">Reading · Griffiths §2.5 · Feynman Vol II Ch 5</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Picture the tungsten or platinum–iridium at your electrode tip as a lattice of fixed positive ions bathed in a <span class="term">sea of free electrons<span class="zhk">電子海</span><span class="tip"><b>電子海</b> — valence electrons freed from their atoms, free to move through the metal.</span></span>. Those electrons flow like water — which is why metal conducts.</span><span class="lang-zh">把電極尖端的鎢絲或鉑銥合金想像成一個固定不動的正離子晶格，浸泡在一片<span class="term">自由電子海<span class="tip"><b>電子海</b> — 脫離原子束縛、可在金屬中自由流動的價電子。</span></span>裡。這些電子像水一樣自由流動，這正是金屬能導電的原因。</span></p>
+        <div class="eqlbl">The key fact</div>
+        <div class="eq">$$\htmlClass{cq-field}{\vec E}_{\text{inside}} \;=\; 0 \qquad\text{(conductor in electrostatic equilibrium)}$$</div>
+        <p class="def prose"><span class="lang-en">If any <span class="cq-field">field</span> existed inside, it would push the free electrons; they move until their rearrangement cancels it exactly. Field zero &rarr; no net <span class="cq-charge">charge</span> inside (Gauss) &rarr; all charge is squeezed onto the <b>surface</b>. That surface is your communication channel with the neuron.</span><span class="lang-zh">如果導體內部存在任何<span class="cq-field">電場</span>，它就會推動自由電子移動，直到電子重新排列所產生的反向電場把外部電場完全抵銷為止。內部電場為零 &rarr; 根據高斯定律，內部淨<span class="cq-charge">電荷</span>必為零 &rarr; 所有淨電荷全都被擠到導體<b>表面</b>。這個表面正是你與神經元溝通的唯一介面。</span></p>
+        <div class="sim-card" id="sim-m1-conductor">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 1.1 · Sea of Electrons &amp; Electrostatic Shielding<small>互動實驗：拖曳外部電場強度，觀察自由電子如何瞬間重排並抵銷內部電場</small></div>
+            <span class="sim-badge">E_inside = 0</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas" id="cv-m1-cond"></canvas></div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>External Field 外部電場 E_ext</span><b id="val-m1-eext">60 mV/mm</b></label>
+              <input type="range" id="sl-m1-eext" min="-100" max="100" value="60">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Mode 模式</span><b id="val-m1-cmode">Solid Metal 實心導體</b></label>
+              <div class="seg" id="seg-m1-cond">
+                <button type="button" class="on" data-mode="solid">Solid Metal</button>
+                <button type="button" data-mode="shell">Hollow Shell 空心球殼</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">E_ext: <b id="ro-m1-eext">+60</b></span>
+            <span class="stat-pill">E_induced: <b id="ro-m1-eind">-60</b></span>
+            <span class="stat-pill good">E_net (inside): <b id="ro-m1-enet">0.00</b></span>
+          </div>
+          <div class="sim-note">Tip: Switch to <b>Hollow Shell</b> and drag/click the green probe inside vs outside the shell to reproduce Feynman's electroscope experiment!</div>
+        </div>
+        <div class="dual">
+          <div class="tabs"><button class="on" type="button">Griffiths · formal</button><button type="button">Feynman · intuitive</button></div>
+          <div class="pane on">
+            <div class="who">Griffiths §2.5.1 — basic properties</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Griffiths lists what electrostatic equilibrium forces on a conductor: (i) \(\vec E=0\) inside; (ii) therefore the charge density \(\rho=0\) inside; (iii) any net charge lives on the surface; (iv) the whole conductor is one <b>equipotential</b>; (v) just outside, \(\vec E\) is perpendicular to the surface. Everything about electrode surfaces follows from these five.</span><span class="lang-zh">Griffiths 歸納出靜電平衡下導體的五個必然性質：(i) 內部 \(\vec E=0\)；(ii) 因此內部淨電荷密度 \(\rho=0\)；(iii) 任何淨電荷只存在於表面；(iv) 整塊導體是同一個<b>等電位體</b>；(v) 表面正外方的 \(\vec E\) 必垂直於表面。電極介面的所有物理都源自這五條性質。</span></p>
+            <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §2.5 Conductors.</div>
+          </div>
+          <div class="pane">
+            <div class="who">Feynman — the charged-shell demonstration</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Feynman argues it by experiment: touch a small ball to the <i>outside</i> of a charged hollow sphere and an electroscope deflects; touch it to the <i>inside</i> and nothing happens. The inside carries no charge and no field — a closed conductor is hollow of field.</span><span class="lang-zh">費曼用實驗來證明：拿一顆小金屬球去碰帶電空心球殼的<i>外表面</i>，再碰靜電計，指針會偏轉；但如果碰的是<i>內表面</i>，靜電計完全沒有反應。球殼內部既沒有電荷也沒有電場——封閉導體內部是一個無場空間。</span></p>
+            <div class="zhq">「……讓小球接觸帶電球殼的內部，你會發現，小球再接觸靜電計時，靜電計不會帶電。從這個實驗，你很容易證明球殼內的電場〔等於零〕。」<span class="cap">圖 5-10：在一個閉合的導體球殼中，電場等於零。 — 費曼物理學講義 II，冊1《靜電與高斯定律》，第5章 §5-9 導體的場，書頁 171（天下文化掃描本，手動轉寫）。</span></div>
+          </div>
+        </div>
+        <div class="check"><h4>Day 1 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c1"><span><span class="lang-en">I can explain in two sentences why the field is zero inside a conductor.</span><span class="lang-zh">我能用兩句話解釋為什麼靜電平衡下導體內部電場為零。</span></span></label>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c2"><span><span class="lang-en">I understand why charge — and my signal — lives on the surface.</span><span class="lang-zh">我理解為什麼淨電荷——以及我的電極訊號交換——只發生在導體表面。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m1-d2">
+      <h3 class="day">Day 2 · The Sponge<span class="zh">海綿的類比 — the meaning of capacitance</span></h3>
+      <span class="reading">Reading · Cheng Ch 3.6</span>
+      <div class="concept">
+        <div class="eqlbl">Definition</div>
+        <div class="eq">$$\htmlClass{cq-med}{C} \;=\; \dfrac{\htmlClass{cq-med}{\varepsilon}\,\htmlClass{cq-dist}{A}}{\htmlClass{cq-dist}{d}}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-med">■</b> C — capacitance 電容</span>
+          <span class="chip"><b class="cq-med">■</b> ε — permittivity 介電常數</span>
+          <span class="chip"><b class="cq-dist">■</b> A — plate area 面積</span>
+          <span class="chip"><b class="cq-dist">■</b> d — plate gap 間距</span>
+        </div>
+        <p class="def prose"><span class="lang-en"><span class="cq-med">Capacitance</span> is how much charge you store per volt. It grows with <span class="cq-dist">area</span> and with the permittivity of the medium, and shrinks as the plate <span class="cq-dist">gap</span> widens. At the electrode, that gap is the <span class="term">electrical double layer<span class="zhk">電雙層</span><span class="tip"><b>電雙層</b> — a nanometre-thin layer of ions facing the metal surface; the effective capacitor gap.</span></span> — only a few nanometres — so even a tiny tip has real capacitance.</span><span class="lang-zh"><span class="cq-med">電容</span>代表每施加一伏特電壓能儲存多少電荷。它隨極板<span class="cq-dist">面積</span>與介質介電常數增加而變大，隨極板<span class="cq-dist">間距</span>變寬而變小。在電極表面，這個間距就是<span class="term">電雙層<span class="tip"><b>電雙層</b> — 緊貼金屬表面的奈米級離子層，相當於電容器極板間距。</span></span>——厚度只有幾奈米——因此即使是極微小的電極尖端也擁有顯著電容。</span></p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> gold-plating or platinum black turns a smooth tip into a <span class="term">fractal surface<span class="zhk">碎形表面</span><span class="tip"><b>碎形表面</b> — a microscopically rough coating whose true area is 10–1000× the geometric area.</span></span>. The dot looks small but its true area is hundreds of times larger — a super-absorbent sponge for charge.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 鍍金或鍍鉑黑會把平滑的電極尖端變成<span class="term">碎形表面<span class="tip"><b>碎形表面</b> — 微觀上極度粗糙的結構，真實表面積可達幾何面積的 10–1000 倍。</span></span>。外觀看起來同樣細小，但真實表面積放大了數百倍——就像一塊超級吸水的電荷海綿。</span></div>
+        <div class="sim-card" id="sim-m1-fractal">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 1.2 · Fractal Surface &amp; Electrical Double Layer<small>互動實驗：調整鍍金粗糙度 (碎形維度) 與電雙層厚度，即時計算電容 C 與 1 kHz 阻抗</small></div>
+            <span class="sim-badge">C = εA / d</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas" id="cv-m1-frac"></canvas></div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Surface Roughness 表面粗糙度 (鍍金程度)</span><b id="val-m1-rough">15×</b></label>
+              <input type="range" id="sl-m1-rough" min="1" max="40" value="15">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Double Layer Gap d 電雙層間距</span><b id="val-m1-gap">1.0 nm</b></label>
+              <input type="range" id="sl-m1-gap" min="0.5" max="3.0" step="0.1" value="1.0">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">Effective Area A_eff: <b id="ro-m1-area">15.0×</b></span>
+            <span class="stat-pill">Capacitance C: <b id="ro-m1-cap">0.53 nF</b></span>
+            <span class="stat-pill good" id="pill-m1-z">1 kHz |Z|: <b id="ro-m1-z1k">300 kΩ (Ideal)</b></span>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Logic chain 邏輯鏈 (part 1)</span><span class="txt"><span class="lang-en">Surface roughness &uarr; &rArr; effective <span class="cq-dist">area A</span> &uarr; &rArr; <span class="cq-med">capacitance C</span> &uarr;. Tomorrow: C &uarr; &rArr; impedance &darr;.</span><span class="lang-zh">表面粗糙度 &uarr; &rArr; 有效<span class="cq-dist">面積 A</span> &uarr; &rArr; <span class="cq-med">電容 C</span> &uarr;。下一節：C &uarr; &rArr; 阻抗 &darr;。</span></span></div>
+        <div class="check"><h4>Day 2 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c3"><span><span class="lang-en">I can explain how a fractal surface raises effective area and capacitance.</span><span class="lang-zh">我能解釋碎形表面如何大幅提高有效面積與介面電容。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m1-d3">
+      <h3 class="day">Day 3 · The Gatekeeper<span class="zh">守門人 — impedance intuition</span></h3>
+      <span class="reading">Reading · Feynman Vol II Ch 22 (AC circuits)</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Neural signals are AC, not DC, so resistance is not enough. <span class="term">Impedance<span class="zhk">阻抗</span><span class="tip"><b>阻抗</b> — the AC generalisation of resistance; frequency-dependent.</span></span> is resistance's AC cousin.</span><span class="lang-zh">神經訊號是交流電（AC）而非直流電（DC），光用電阻不夠描述。<span class="term">阻抗<span class="tip"><b>阻抗</b> — 電阻在交流電路中的推廣，會隨頻率改變。</span></span>就是電阻在交流世界裡的對應概念。</span></p>
+        <div class="eqlbl">Magnitude of a capacitor's impedance</div>
+        <div class="eq">$$\htmlClass{cq-med}{|Z_C|} \;=\; \dfrac{1}{\htmlClass{cq-med}{\omega}\,\htmlClass{cq-med}{C}} \;=\; \dfrac{1}{2\pi \htmlClass{cq-med}{f}\,\htmlClass{cq-med}{C}}$$</div>
+        <p class="def prose"><span class="lang-en">Impedance falls when either the <span class="cq-med">frequency</span> or the <span class="cq-med">capacitance</span> rises. So a bigger sponge (high C) lets signals through more easily, and high-frequency spikes pass more easily than slow LFP.</span><span class="lang-zh">只要<span class="cq-med">頻率</span>或<span class="cq-med">電容</span>提高，阻抗就會下降。因此更大的海綿（高電容 C）能讓訊號更輕鬆通過，而高頻的 Spike 也比慢速的 LFP 更容易穿過電容性介面。</span></p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a water tank. Slow (low-freq) inflow fills it and gets absorbed — blocked. Fast (high-freq) inflow punches through before the tank can fill — passes. A larger tank (higher C) never fills, so everything passes: low impedance.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 一個蓄水池。緩慢（低頻）的水流會把池子填滿並被吸收阻擋；快速（高頻）的水流在池子來不及滿之前就穿透過去。而超級大的水池（高電容 C）永遠填不滿，所以所有變化都能輕鬆通過——這就是低阻抗。</span></div>
+        <table class="nb"><thead><tr><th>Signal</th><th>Frequency f</th><th>|Z_C|</th><th>Passes?</th></tr></thead><tbody>
+          <tr><td>LFP 局部場電位</td><td>low (1–100 Hz)</td><td><b>high</b></td><td>hard ✗</td></tr>
+          <tr><td>Spike 動作電位</td><td>high (300–6000 Hz)</td><td><b>low</b></td><td>easy ✓</td></tr>
+        </tbody></table>
+        <div class="sim-card" id="sim-m1-bode">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 1.3 · Bode Plot &amp; The 1 kHz Gatekeeper<small>互動實驗：切換電極類型或拖曳頻率 f，觀察 Bode 圖上的阻抗衰減與波形通過率</small></div>
+            <span class="sim-badge">|Z_C| = 1 / (2πfC)</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m1-bode"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m1-elec">
+              <button type="button" data-cap="0.08">Untreated Tungsten (~2 MΩ)</button>
+              <button type="button" class="on" data-cap="0.53">Gold Plated (~300 kΩ)</button>
+              <button type="button" data-cap="1.06">Neuropixels (~150 kΩ)</button>
+            </div>
+          </div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Probe Frequency 測試頻率 f</span><b id="val-m1-freq">1000 Hz</b></label>
+              <input type="range" id="sl-m1-freq" min="0" max="4.3" step="0.01" value="3.0">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Capacitance C 電容</span><b id="val-m1-bcap">0.53 nF</b></label>
+              <input type="range" id="sl-m1-bcap" min="0.05" max="2.0" step="0.01" value="0.53">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">f: <b id="ro-m1-bfreq">1000 Hz</b></span>
+            <span class="stat-pill">Impedance |Z_C|: <b id="ro-m1-bz">300 kΩ</b></span>
+            <span class="stat-pill good">Band: <b id="ro-m1-band">Spike Band (300–6k Hz)</b></span>
+          </div>
+        </div>
+        <div class="check"><h4>Day 3 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c4"><span><span class="lang-en">I know the physical meaning of \(|Z_C|=1/(\omega C)\).</span><span class="lang-zh">我理解 \(|Z_C|=1/(\omega C)\) 的物理意義。</span></span></label>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c5"><span><span class="lang-en">I can use the water-tank analogy for why high-frequency passes a capacitor.</span><span class="lang-zh">我能用蓄水池類比解釋為什麼高頻訊號比低頻更容易通過電容器。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m1-d4">
+      <h3 class="day">Day 4 · The 1 kHz Standard<span class="zh">1 kHz 的標準 — lab application</span></h3>
+      <span class="reading">Reading · synthesis day</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Impedance testers read at <b>1 kHz</b> for a reason: the energy of an action potential concentrates between 300 Hz and 6 kHz, peaking near 1 kHz. Measure the electrode where the signal actually lives.</span><span class="lang-zh">阻抗測試儀之所以選在 <b>1 kHz</b> 測量是有原因的：動作電位的能量主要集中在 300 Hz 到 6 kHz 之間，峰值就在 1 kHz 附近。你應該在「訊號真正所在的頻率」檢驗電極。</span></p>
+        <table class="nb"><thead><tr><th>Electrode type</th><th>1 kHz impedance (typical)</th><th>Note</th></tr></thead><tbody>
+          <tr><td>Untreated tungsten</td><td>1–5 MΩ</td><td>poor SNR</td></tr>
+          <tr><td>After gold plating</td><td>100–500 kΩ</td><td>standard quality</td></tr>
+          <tr><td>Neuropixels</td><td>~150 kΩ</td><td>factory spec</td></tr>
+          <tr><td>Utah array (high density)</td><td>50–200 kΩ</td><td>process-dependent</td></tr>
+        </tbody></table>
+        <p class="prose"><span class="lang-en"><b>Rule of thumb:</b> for tetrode recording aim for 200–500 kΩ. Too high (&gt;1 MΩ) adds thermal noise; too low (&lt;50 kΩ) hints at unstable coating or a short.</span><span class="lang-zh"><b>實驗經驗法則：</b>四極體（tetrode）紀錄的理想目標是 200–500 kΩ。太高（&gt;1 MΩ）會引入過多熱雜訊；太低（&lt;50 kΩ）則可能是鍍層不穩定或發生短路。</span></p>
+        <div class="note"><span class="lbl">The goal 最終洞見</span><span class="txt"><span class="lang-en">Make the electrode <b>transparent</b> to the spike: low impedance &rarr; low thermal noise &rarr; high SNR &rarr; better spike sorting.</span><span class="lang-zh">讓電極對 Spike 變得<b>「透明」</b>：低阻抗 &rarr; 低熱雜訊 &rarr; 高訊噪比（SNR）&rarr; 更精準的 Spike Sorting。</span></span></div>
+        <div class="check"><h4>Day 4 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m1" id="m1-c6"><span><span class="lang-en">I know why 1 kHz is the standard test frequency and the range my electrodes should hit.</span><span class="lang-zh">我知道為什麼以 1 kHz 作為測試標準，以及我的電極應達到的阻抗範圍。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m1-sum">
+      <h3 class="day">Summary<span class="zh">模組總結 — back to the handshake</span></h3>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Metal is a sea of electrons whose charge lives on the surface (Day 1); the electrode–electrolyte interface is a capacitor whose area you maximise with a fractal coating (Day 2); impedance \(|Z|=1/(\omega C)\) is the AC gatekeeper (Day 3); and 1 kHz is where you measure it (Day 4).</span><span class="lang-zh">金屬是電荷只停留在表面的電子海（Day 1）；電極－電解質介面是電容器，我們用碎形鍍層極大化其面積（Day 2）；阻抗 \(|Z|=1/(\omega C)\) 是交流訊號的守門人（Day 3）；而 1 kHz 正是檢驗它的標準頻率（Day 4）。</span></p>
+        <div class="note"><span class="lbl">One line to remember</span><span class="txt"><span class="lang-en">Rough surface &rArr; strong handshake &rArr; low impedance &rArr; clear signal.</span><span class="lang-zh">粗糙表面 &rArr; 緊密握手 &rArr; 低阻抗 &rArr; 清晰訊號。</span></span></div>
+        <p class="cite">Sources: Griffiths §2.5; Cheng §3.6; Feynman Vol II Ch 5, 22; Buzsáki (2004); Ludwig et al. (2006). Full entries in <a href="#refs">References</a>.</p>
+      </div>
+    </section>
+
+    <section id="m1-gr">
+      <div class="refcard"><span class="k">Related textbook · 相關章節</span>
+        <h4 class="ct" style="margin-top:4px">Griffiths §2.5 — Conductors 導體</h4>
+        <p class="prose" style="margin:.3em 0"><span class="lang-en">The formal source for Day 1. Griffiths (§2.5.1) derives the five properties of a conductor in equilibrium: field-free interior, charge-free interior, surface charge, equipotential body, and a normal surface field. §2.5.2–2.5.4 then build to <b>capacitance</b> \(C=Q/V\) and the parallel-plate result \(C=\varepsilon_0 A/d\) used on Day 2. Read it once you have the intuition above.</span><span class="lang-zh">Day 1 的正式教科書出處。Griffiths（§2.5.1）嚴謹推導了靜電平衡導體的五項性質，並在 §2.5.2–2.5.4 延伸至 Day 2 使用的<b>電容</b>定義 \(C=Q/V\) 與平行板公式 \(C=\varepsilon_0 A/d\)。建立直覺後非常適合回頭閱讀。</span></p>
+        <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §2.5 (book pp. 97–111). Chapter PDF in <code>Textbook/Chapters/02_Electrostatics.pdf</code>.</div>
+      </div>
+    </section>
+
+    <section id="m2-intro">
+      <div class="sec-tag"><span class="lang-en">Module 2 · The medium</span><span class="lang-zh">模組 2 · 導電介質</span></div>
+      <h2 class="mtitle">Volume Conduction<span class="zh">體積傳導與電位 — the ocean, not the wire</span></h2>
+      <p class="lead"><span class="lang-en">Drop ink into salt water and it spreads in every direction at once. Brain current does the same: it does not follow wires, it diffuses through a 3-D conductor. Trade the circuit-board picture for a <span class="term">conductive ocean<span class="zhk">導電海洋</span><span class="tip"><b>導電海洋</b> — tissue as a 3-D salty conductor where current spreads, not a wired circuit.</span></span>.</span><span class="lang-zh">把一滴墨水滴進鹽水裡，它會同時朝四面八方擴散。大腦裡的電流也一樣：它不是沿著導線跑，而是在三維導體中立體擴散。請把腦中的「電路板模型」換成<span class="term">導電海洋<span class="tip"><b>導電海洋</b> — 腦組織就像立體的鹽水導體，電流向三維空間擴散而非侷限於導線。</span></span>。</span></p>
+      <table class="nb"><thead><tr><th>Wrong model</th><th>Right model</th></tr></thead><tbody>
+        <tr><td>Current in wires</td><td>Ink diffusing in water</td></tr>
+        <tr><td>Single path</td><td>Current-density field J</td></tr>
+        <tr><td>Voltage = position</td><td>Potential = height, decaying as 1/r</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="m2-d1">
+      <h3 class="day">Day 1 · Current Density<span class="zh">電流密度 — the flow</span></h3>
+      <span class="reading">Reading · Cheng Ch 5</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">In 3-D you cannot say "the current in the wire". You need <span class="term">current density<span class="zhk">電流密度</span><span class="tip"><b>電流密度</b> — current per unit area at a point, with a direction; units A/m².</span></span> \(\vec J\): at every point, a direction (where current flows) and a magnitude (how much per unit area).</span><span class="lang-zh">在三維空間裡無法說「這條電線裡的電流」。你需要<span class="term">電流密度<span class="tip"><b>電流密度</b> — 空間中某一點單位截面積的電流，具有方向，單位 A/m²。</span></span> \(\vec J\)：在空間每一點都有一個方向（電流往哪裡流）與大小（單位面積流過多少電流）。</span></p>
+        <div class="eqlbl">Ohm's law, field form</div>
+        <div class="eq">$$\htmlClass{cq-current}{\vec J} \;=\; \htmlClass{cq-med}{\sigma}\,\htmlClass{cq-field}{\vec E}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-current">■</b> J — current density 電流密度</span>
+          <span class="chip"><b class="cq-med">■</b> σ — conductivity 電導率</span>
+          <span class="chip"><b class="cq-field">■</b> E — electric field 電場</span>
+        </div>
+        <p class="def prose"><span class="lang-en">The <span class="cq-field">field</span> is the push, the <span class="cq-med">conductivity</span> is how freely the medium passes current, and the <span class="cq-current">current density</span> is the result. Brain tissue has σ ≈ 0.3 S/m — essentially salt water, because the carriers are Na⁺, Cl⁻ and K⁺ ions, not electrons.</span><span class="lang-zh"><span class="cq-field">電場</span>是推力，<span class="cq-med">電導率</span>代表介質讓電流通過的容易程度，而<span class="cq-current">電流密度</span>就是結果。腦組織的電導率 σ ≈ 0.3 S/m——本質上就像鹽水，因為裡面的載子是 Na⁺、Cl⁻ 與 K⁺ 離子，而不是自由電子。</span></p>
+        <table class="nb"><thead><tr><th>Material</th><th>σ (S/m)</th></tr></thead><tbody>
+          <tr><td>Brain tissue</td><td>≈ 0.3 (salt water!)</td></tr>
+          <tr><td>Cerebrospinal fluid</td><td>≈ 1.8</td></tr>
+          <tr><td>Copper</td><td>≈ 6×10⁷</td></tr>
+        </tbody></table>
+        <div class="check"><h4>Day 1 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m2" id="m2-c1"><span><span class="lang-en">I can explain current vs. current density, and why brain tissue is an ionic conductor.</span><span class="lang-zh">我能區分電流與電流密度，並解釋為什麼腦組織是離子導體。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m2-d2">
+      <h3 class="day">Day 2 · The Ripple Effect<span class="zh">漣漪效應 — the spatial spread of potential</span></h3>
+      <span class="reading">Reading · Griffiths §2.3 · Feynman Vol II Ch 4</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Think of potential as <b>electrical height</b>: positive charge rolls downhill just as water does. A neuron firing is a stone dropped in a pond — ripples spread out, but their amplitude falls with distance.</span><span class="lang-zh">把電位想像成<b>電學高度</b>：正電荷就像水流一樣往低處滾。神經元放電就像往池塘丟一顆石頭——漣漪向外擴散，振幅則隨距離遞減。</span></p>
+        <div class="eqlbl">Point-source potential</div>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}(\htmlClass{cq-dist}{r}) \;=\; \dfrac{\htmlClass{cq-charge}{q}}{4\pi\htmlClass{cq-med}{\varepsilon}\,\htmlClass{cq-dist}{r}} \;\propto\; \dfrac{1}{\htmlClass{cq-dist}{r}}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-pot">■</b> φ — potential 電位</span>
+          <span class="chip"><b class="cq-charge">■</b> q — source charge 電荷</span>
+          <span class="chip"><b class="cq-med">■</b> ε — permittivity 介電常數</span>
+          <span class="chip"><b class="cq-dist">■</b> r — distance 距離</span>
+        </div>
+        <p class="def prose"><span class="lang-en">The <span class="cq-pot">potential</span> you record is the source <span class="cq-charge">charge</span> spread over distance — it falls as one-over-<span class="cq-dist">distance</span>. Move from 10 to 100 µm and the signal drops to a tenth. This is why 50 µm of electrode travel can halve a signal.</span><span class="lang-zh">你錄到的<span class="cq-pot">電位</span>是源頭<span class="cq-charge">電荷</span>隨距離分散後的結果——它與<span class="cq-dist">距離</span>成反比（\(1/r\)）。從 10 µm 移到 100 µm，訊號只剩十分之一。這就是為什麼電極只要移動 50 µm，訊號幅度就可能腰斬。</span></p>
+        <div class="eqlbl">Many neurons superpose</div>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}_{\text{total}} \;=\; \sum_i \dfrac{\htmlClass{cq-charge}{q_i}}{4\pi\htmlClass{cq-med}{\varepsilon}\,\htmlClass{cq-dist}{r_i}}$$</div>
+        <div class="sim-card" id="sim-m2-ocean">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 2.1 · Conductive Ocean &amp; 1/r Superposition<small>互動實驗：拖曳金色電極探針，或點擊畫布新增/移除放電神經元，觀察 1/r 等電位線與電流密度場 J</small></div>
+            <span class="sim-badge">φ ∝ 1/r</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m2-ocean"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m2-preset">
+              <button type="button" class="on" data-preset="single">Single Neuron (1/r)</button>
+              <button type="button" data-preset="pair">Two Neurons (+ / −)</button>
+              <button type="button" data-preset="cluster">Cortical Column</button>
+            </div>
+            <button type="button" class="btn" id="btn-m2-clear">Reset Probes</button>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">Nearest Source r: <b id="ro-m2-r">45 µm</b></span>
+            <span class="stat-pill good">Recorded φ: <b id="ro-m2-phi">+111 µV</b></span>
+            <span class="stat-pill">Active Sources: <b id="ro-m2-cnt">1</b></span>
+          </div>
+          <div class="sim-note">Tip: Drag the <b>gold electrode tip</b> across the tissue; click anywhere else to drop a new firing neuron (Shift+click for an inhibitory sink).</div>
+        </div>
+        <div class="dual">
+          <div class="tabs"><button class="on" type="button">Griffiths · formal</button><button type="button">Feynman · intuitive</button></div>
+          <div class="pane on">
+            <div class="who">Griffiths §2.3 — electric potential</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Because the electrostatic field is curl-free (\(\nabla\times\vec E=0\)), the line integral \(-\!\int\vec E\cdot d\vec l\) does not depend on the path — so a single-valued <b>potential</b> \(V\) exists. For a point charge it integrates to \(V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}\), the 1/r law above.</span><span class="lang-zh">因為靜電場無旋（\(\nabla\times\vec E=0\)），線積分 \(-\!\int\vec E\cdot d\vec l\) 與路徑無關，因此能定義出單值的<b>電位</b> \(V\)。對點電荷積分就得到 \(V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}\)，即上述的 1/r 定律。</span></p>
+            <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §2.3 Electric Potential.</div>
+          </div>
+          <div class="pane">
+            <div class="who">Feynman — work is path-independent</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Feynman reaches the same point physically: the work to carry a charge from a to b is the same along any path. That path-independence is exactly what lets us assign each point a single potential "height".</span><span class="lang-zh">費曼從物理直覺切入：把電荷從 a 點搬到 b 點所做的功與路徑無關。正是這種路徑無關性，讓我們能為空間中每一點指定一個唯一的電位「高度」。</span></p>
+            <div class="zhq">「……將一個單位電荷由 a 移到 b 所做的功，和路徑無關。」<span class="cap">圖 4-3：將一個檢驗電荷由 a 帶到 b，不論經由哪一條路徑，所做的功都相等。 — 費曼物理學講義 II，冊1《靜電與高斯定律》，第4章 靜電學，書頁 136（天下文化掃描本，手動轉寫）。</span></div>
+          </div>
+        </div>
+        <div class="check"><h4>Day 2 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m2" id="m2-c2"><span><span class="lang-en">I have internalised the distance-decay law \(\varphi\propto 1/r\).</span><span class="lang-zh">我已內化距離衰減定律 \(\varphi\propto 1/r\)。</span></span></label>
+          <label><input type="checkbox" class="ck" data-mod="m2" id="m2-c3"><span><span class="lang-en">I can use pond ripples to explain multi-neuron recording (superposition).</span><span class="lang-zh">我能用池塘漣漪疊加來解釋多顆神經元同時放電時的電位疊加原理。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m2-d3">
+      <h3 class="day">Day 3 · Anisotropy<span class="zh">各向異性 — direction matters</span></h3>
+      <span class="reading">Reading · advanced (skippable first pass)</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Tissue is not the same in all directions. In white matter, current runs easily along the aligned <span class="term">myelinated axons<span class="zhk">有髓鞘軸突</span><span class="tip"><b>有髓鞘軸突</b> — insulated fibre bundles that channel current along their length.</span></span> and poorly across them — like walking with vs. against a bamboo grove.</span><span class="lang-zh">腦組織在各個方向的導電能力並不相同。在白質中，電流很容易沿著平行排列的<span class="term">有髓鞘軸突<span class="tip"><b>有髓鞘軸突</b> — 具絕緣層的神經纖維束，引導電流沿軸突方向流動。</span></span>流動，卻很難橫越它們——就像順著竹林走輕鬆、橫穿竹林卻困難重重。</span></p>
+        <div class="eq">$$\htmlClass{cq-med}{\sigma_\parallel} \;>\; \htmlClass{cq-med}{\sigma_\perp}$$</div>
+        <p class="def prose"><span class="lang-en">Conductivity along the fibres (<span class="cq-med">σ∥</span>) exceeds conductivity across them (<span class="cq-med">σ⊥</span>). The result: isopotential lines stretch out along tracts, so the same neuron can look different from different directions. For CA1 tetrode work it is usually a second-order effect, but it matters for ECoG/EEG across white matter and for spinal recordings.</span><span class="lang-zh">沿纖維方向的電導率（<span class="cq-med">σ∥</span>）大於垂直方向（<span class="cq-med">σ⊥</span>）。結果是等電位線會沿著神經束被拉長成橢圓，因此同一顆神經元從不同方向量測會呈現不同強度。在海馬迴 CA1 四極體紀錄中這通常是次要效應，但在跨白質的 ECoG/EEG 或脊髓紀錄中至關重要。</span></p>
+        <div class="sim-card" id="sim-m2-aniso">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 2.2 · White-Matter Anisotropy<small>互動實驗：調整軸突束方向與各向異性比值 σ∥ / σ⊥，觀察等電位面如何被拉伸為橢圓</small></div>
+            <span class="sim-badge">σ∥ &gt; σ⊥</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas short" id="cv-m2-aniso"></canvas></div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Anisotropy Ratio σ∥ / σ⊥</span><b id="val-m2-ratio">4.0×</b></label>
+              <input type="range" id="sl-m2-ratio" min="1.0" max="8.0" step="0.2" value="4.0">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Axon Tract Angle 軸突束角度</span><b id="val-m2-angle">15°</b></label>
+              <input type="range" id="sl-m2-angle" min="-90" max="90" value="15">
+            </div>
+          </div>
+        </div>
+        <div class="check"><h4>Day 3 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m2" id="m2-c4"><span><span class="lang-en">I can explain anisotropy and when it does (and doesn't) matter.</span><span class="lang-zh">我能解釋各向異性（anisotropy），以及它在哪些實驗情境中重要或不重要。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m2-d4">
+      <h3 class="day">Day 4 · The Listening Sphere<span class="zh">聆聽球 — what does the electrode hear?</span></h3>
+      <span class="reading">Reading · synthesis day</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">An electrode hears every neuron in a 3-D volume, weighted by distance. Using the 1/r decay from Day 2, the <span class="term">weighting function<span class="zhk">加權函數</span><span class="tip"><b>加權函數</b> — how much each neuron contributes vs. its distance to the tip.</span></span> is:</span><span class="lang-zh">電極會同時「聽見」三維空間中所有神經元的聲音，並依距離加權。套用 Day 2 的 1/r 衰減，其<span class="term">加權函數<span class="tip"><b>加權函數</b> — 衡量不同距離的神經元對電極訊號的貢獻權重。</span></span>為：</span></p>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}_{\text{electrode}}=\sum_i W(\htmlClass{cq-dist}{r_i})\,\htmlClass{cq-pot}{\varphi_i},\qquad W(\htmlClass{cq-dist}{r})\propto \dfrac{1}{\htmlClass{cq-dist}{r}}$$</div>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a microphone in a stadium. The person shouting next to you (a nearby neuron) is a clear <b>spike</b>; the crowd's roar (thousands of distant neurons) is the <b>LFP</b> — a background hum you cannot separate into voices.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 體育場裡的一支麥克風。緊鄰你身旁大喊的人（近處神經元）是清晰可辨的 <b>Spike</b>；而滿場數千位遠處觀眾的歡呼聲（遠處神經元群）匯聚成無法拆分人聲的背景轟鳴，那就是 <b>LFP</b>。</span></div>
+        <table class="nb"><thead><tr><th>Signal</th><th>Source</th><th>Distance</th><th>Character</th></tr></thead><tbody>
+          <tr><td><b>Spike</b></td><td>a few nearby neurons</td><td>&lt; 100 µm</td><td>300–6000 Hz, separable (near-field)</td></tr>
+          <tr><td><b>LFP</b></td><td>many distant neurons</td><td>100 µm – mm</td><td>&lt; 300 Hz, aggregate (far-field)</td></tr>
+        </tbody></table>
+        <div class="sim-card" id="sim-m2-sphere">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 2.3 · The Listening Sphere (Spike vs. LFP)<small>互動實驗：拖曳電極距離最近神經元的位置，並切換高通 / 低通濾波，即時聆聽近場 Spike 與遠場 LFP</small></div>
+            <span class="sim-badge">W(r) ∝ 1/r</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m2-sphere"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m2-filt">
+              <button type="button" class="on" data-filt="raw">Raw Signal 原始訊號</button>
+              <button type="button" data-filt="spike">High-pass &gt;300 Hz (Spike)</button>
+              <button type="button" data-filt="lfp">Low-pass &lt;300 Hz (LFP)</button>
+            </div>
+          </div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Electrode-to-Soma Distance 電極距離 r</span><b id="val-m2-dist">35 µm</b></label>
+              <input type="range" id="sl-m2-dist" min="15" max="250" value="35">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill good">Near-field Spike: <b id="ro-m2-spk">95 µV</b></span>
+            <span class="stat-pill">Far-field LFP: <b id="ro-m2-lfp">42 µV</b></span>
+          </div>
+        </div>
+        <p class="prose muted" style="font-size:14px"><span class="lang-en">Spike and LFP are not two signals — they are two spatial scales of one process. Your high-pass/low-pass filters simply choose which scale to watch.</span><span class="lang-zh">Spike 與 LFP 並非兩種截然不同的訊號，而是同一個物理過程的兩種空間尺度。你的高通／低通濾波器只是決定要觀察哪個尺度。</span></p>
+        <div class="check"><h4>Day 4 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m2" id="m2-c5"><span><span class="lang-en">I can use the stadium analogy for spike vs. LFP and explain \(W\propto 1/r\).</span><span class="lang-zh">我能用體育場麥克風類比說明 Spike 與 LFP 的差別，並解釋 \(W\propto 1/r\)。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m2-sum">
+      <h3 class="day">Summary<span class="zh">模組總結 — from circuit board to conductive ocean</span></h3>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Current spreads as a density field \(\vec J=\sigma\vec E\) (Day 1); potential is electrical height falling as 1/r (Day 2); tissue structure bends the field (Day 3); and the electrode sums a distance-weighted crowd (Day 4).</span><span class="lang-zh">電流以密度場 \(\vec J=\sigma\vec E\) 擴散（Day 1）；電位是以 1/r 衰減的電學高度（Day 2）；組織結構會拉伸電場（Day 3）；而電極記錄的正是依距離加權後的群體總和（Day 4）。</span></p>
+        <div class="note"><span class="lbl">Combine with Module 1</span><span class="txt"><span class="lang-en">High-quality recording = low electrode impedance (M1) + optimal electrode position (M2).</span><span class="lang-zh">高品質神經紀錄 = 低電極阻抗（模組 1）+ 最佳電極位置（模組 2）。</span></span></div>
+        <p class="cite">Sources: Cheng §5; Griffiths §2.3; Feynman Vol II Ch 4; Buzsáki et al. (2012); Einevoll et al. (2013). See <a href="#refs">References</a>.</p>
+      </div>
+    </section>
+
+    <section id="m2-gr">
+      <div class="refcard"><span class="k">Related textbook · 相關章節</span>
+        <h4 class="ct" style="margin-top:4px">Griffiths §2.3 — Electric Potential 電位</h4>
+        <p class="prose" style="margin:.3em 0"><span class="lang-en">The formal source for Day 2. Griffiths shows the electrostatic field is conservative (\(\nabla\times\vec E=0\)), defines potential \(V(\mathbf r)=-\!\int_{\mathcal O}^{\mathbf r}\vec E\cdot d\vec l\), and derives the point-charge result and superposition — the same 1/r decay your recordings obey.</span><span class="lang-zh">Day 2 的正式教科書出處。Griffiths 證明靜電場為保守場（\(\nabla\times\vec E=0\)），定義電位 \(V(\mathbf r)=-\!\int_{\mathcal O}^{\mathbf r}\vec E\cdot d\vec l\)，並推導出點電荷電位與疊加原理——正是電生理紀錄所遵循的 1/r 衰減律。</span></p>
+        <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §2.3 (book pp. 77–89). Chapter PDF in <code>Textbook/Chapters/02_Electrostatics.pdf</code>.</div>
+      </div>
+    </section>
+
+    <section id="m3-intro">
+      <div class="sec-tag"><span class="lang-en">Module 3 · The geometry of signals</span><span class="lang-zh">模組 3 · 訊號的幾何形狀</span></div>
+      <h2 class="mtitle">Monopoles &amp; Dipoles<span class="zh">單極子與偶極子 — why spikes are local</span></h2>
+      <p class="lead"><span class="lang-en">Advance the electrode 50&nbsp;µm and the spike vanishes — yet the theta rhythm stays. Not frequency, not amplitude: the answer is <b>geometry</b>. The shape of a charge distribution sets how fast its potential decays.</span><span class="lang-zh">把電極往前推進 50 µm，Spike 瞬間消失，但 Theta 腦波依然清晰。關鍵不在頻率也不在振幅，而在<b>幾何形狀</b>：電荷分佈的幾何結構決定了電位隨距離衰減的速度。</span></p>
+      <div class="keyrow">
+        <span class="chip"><b>Monopole</b> — a broadcast, \(\varphi\propto 1/r\)</span>
+        <span class="chip"><b>Dipole</b> — a whisper, \(\varphi\propto 1/r^2\)</span>
+      </div>
+    </section>
+
+    <section id="m3-d1">
+      <h3 class="day">Day 1 · The Monopole<span class="zh">單極子 — the physics of broadcasting</span></h3>
+      <span class="reading">Reading · Griffiths §3.4 (multipole expansion)</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">A <span class="term">monopole<span class="zhk">單極子</span><span class="tip"><b>單極子</b> — a net point source of charge (or equivalent current).</span></span> is the simplest source: one isolated charge, its potential spreading uniformly outward.</span><span class="lang-zh"><span class="term">單極子<span class="tip"><b>單極子</b> — 單一孤立的淨電荷（或等效電流）點源。</span></span>是最簡單的訊號源：一顆孤立電荷，其電位均勻向四面八方擴散。</span></p>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}_{\text{mono}}(\htmlClass{cq-dist}{r}) \;=\; \dfrac{\htmlClass{cq-charge}{q}}{4\pi\htmlClass{cq-med}{\varepsilon}\,\htmlClass{cq-dist}{r}} \;\propto\; \dfrac{1}{\htmlClass{cq-dist}{r}}$$</div>
+        <p class="def prose"><span class="lang-en">The <span class="cq-pot">potential</span> falls with the <b>first power</b> of <span class="cq-dist">distance</span> — slow decay, long reach.</span><span class="lang-zh"><span class="cq-pot">電位</span>隨<span class="cq-dist">距離</span>的<b>一次方</b>衰減——衰減緩慢，傳播距離遠。</span></p>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Picture it &mdash;</span> a stadium loudspeaker. Loud up close, quieter at the back, but everyone hears it. In the brain this is the LFP: thousands of synchronised synaptic currents summing into one big <span class="term">current sink<span class="zhk">電流匯</span><span class="tip"><b>電流匯</b> — a region where current flows inward; from afar many of them look like one monopole.</span></span> that, from afar, looks monopolar and travels hundreds of µm.</span><span class="lang-zh"><span class="lbl">想像一下 &mdash;</span> 體育場的大聲公廣播。近處很大聲、後排較小聲，但全場都聽得見。在大腦中這就是 LFP：數千個同步的突觸電流匯聚成一個巨大的<span class="term">電流匯<span class="tip"><b>電流匯</b> — 電流向內流入的區域；從遠處看，大量同步匯聚就像一個單極子。</span></span>，從遠處看近似單極子，可傳播數百微米。</span></div>
+        <div class="check"><h4>Day 1 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m3" id="m3-c1"><span><span class="lang-en">I know the monopole law \(\varphi\propto 1/r\) and why LFP behaves like one.</span><span class="lang-zh">我知道單極子衰減律 \(\varphi\propto 1/r\)，以及為什麼 LFP 的行為近似單極子。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m3-d2">
+      <h3 class="day">Day 2 · The Dipole<span class="zh">偶極子 — the physics of whispering</span></h3>
+      <span class="reading">Reading · Griffiths §3.4 (multipole expansion)</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">A <span class="term">dipole<span class="zhk">偶極子</span><span class="tip"><b>偶極子</b> — equal + and − charges a small distance apart; dipole moment p = qd.</span></span> is two opposite charges close together. From far away they almost overlap and nearly cancel — leaving only a tiny residual.</span><span class="lang-zh"><span class="term">偶極子<span class="tip"><b>偶極子</b> — 距離很近的一對等量異號電荷；偶極矩 p = qd。</span></span>是緊靠在一起的一正一負電荷。從遠處看它們幾乎重疊並互相抵銷，只剩下極微弱的殘餘電位。</span></p>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}_{\text{dip}}(\htmlClass{cq-dist}{r}) \;=\; \dfrac{\htmlClass{cq-charge}{p}\cos\theta}{4\pi\htmlClass{cq-med}{\varepsilon}\,\htmlClass{cq-dist}{r}^{2}} \;\propto\; \dfrac{1}{\htmlClass{cq-dist}{r}^{2}}$$</div>
+        <p class="def prose"><span class="lang-en">Now the <span class="cq-pot">potential</span> falls with the <b>square</b> of <span class="cq-dist">distance</span> — much faster, much more local. The <span class="cq-charge">dipole moment p</span> = qd sets the strength.</span><span class="lang-zh">現在<span class="cq-pot">電位</span>隨<span class="cq-dist">距離</span>的<b>平方</b>衰減（\(1/r^2\)）——衰減快得多、高度侷限在局部。其中<span class="cq-charge">偶極矩 p</span> = qd 決定強度。</span></p>
+        <table class="nb"><thead><tr><th>Distance</th><th>Monopole 1/r</th><th>Dipole 1/r²</th></tr></thead><tbody>
+          <tr><td>×1</td><td>100%</td><td>100%</td></tr>
+          <tr><td>×2</td><td>50%</td><td><b>25%</b></td></tr>
+          <tr><td>×4</td><td>25%</td><td><b>6.25%</b></td></tr>
+          <tr><td>×10</td><td>10%</td><td><b>1%</b></td></tr>
+        </tbody></table>
+        <div class="sim-card" id="sim-m3-dipole">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 3.1 · Monopole (1/r) vs. Dipole (1/r²) Cancellation<small>互動實驗：切換單極子與偶極子，拖曳探針距離 r 與角度 θ，觀察正負電場如何在遠處互相抵銷</small></div>
+            <span class="sim-badge">φ_dip ∝ cosθ / r²</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m3-dip"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m3-type">
+              <button type="button" data-kind="mono">Monopole 單極子 (1/r)</button>
+              <button type="button" class="on" data-kind="dip">Dipole 偶極子 (1/r²)</button>
+            </div>
+          </div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Probe Distance r 探針距離</span><b id="val-m3-r">100 µm</b></label>
+              <input type="range" id="sl-m3-r" min="30" max="350" value="100">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Probe Angle θ 探針角度</span><b id="val-m3-ang">0°</b></label>
+              <input type="range" id="sl-m3-ang" min="-180" max="180" value="0">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">Monopole |φ|: <b id="ro-m3-mono">50.0 µV</b></span>
+            <span class="stat-pill warn">Dipole |φ|: <b id="ro-m3-dip">25.0 µV</b></span>
+          </div>
+        </div>
+        <div class="dual">
+          <div class="tabs"><button class="on" type="button">Griffiths · formal</button><button type="button">Intuition · this guide</button></div>
+          <div class="pane on">
+            <div class="who">Griffiths §3.4 — multipole expansion</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Griffiths expands the potential of any localised charge cloud in powers of 1/r: a <b>monopole</b> term (∝1/r, set by total charge), then a <b>dipole</b> term (∝1/r², set by the dipole moment \(\vec p\)), then quadrupole, and so on. When the net charge is zero, the monopole term dies and the dipole term dominates — which is exactly the spike's situation.</span><span class="lang-zh">Griffiths 將任意局部電荷雲的電位按 1/r 的冪次展開：先是<b>單極項</b>（∝1/r，由總電荷決定），接著是<b>偶極項</b>（∝1/r²，由偶極矩 \(\vec p\) 決定），再來是四極項等。當淨電荷為零時，單極項消失，由偶極項主導——這正是動作電位的物理狀況。</span></p>
+            <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §3.4 Multipole Expansion.</div>
+          </div>
+          <div class="pane">
+            <div class="who">The whisper analogy</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">A dipole is two people whispering face to face: only the closest listeners catch it, because the + and − nearly cancel a few rows back. That "cancellation at a distance" is the 1/r² decay made physical — the reason a spike is a local event.</span><span class="lang-zh">偶極子就像兩個人面對面說悄悄話：只有最靠近的聽眾聽得見，退後幾排正負訊號就幾乎抵銷。這種「遠距離相消」正是 1/r² 衰減的物理本質，也是為什麼 Spike 是高度局部的事件。</span></p>
+            <div class="cite">Analogy from this study guide (Module 3), grounded in Griffiths §3.4 and Gold et al. (2006).</div>
+          </div>
+        </div>
+        <div class="check"><h4>Day 2 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m3" id="m3-c2"><span><span class="lang-en">I know the dipole law \(\varphi\propto 1/r^2\) and why the fields cancel at distance.</span><span class="lang-zh">我知道偶極子衰減律 \(\varphi\propto 1/r^2\)，以及為什麼正負場會在遠處互相抵銷。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m3-d3">
+      <h3 class="day">Day 3 · The Action Potential as a Dipole<span class="zh">動作電位作為偶極子</span></h3>
+      <span class="reading">Reading · Gold et al. (2006); Griffiths §3.4</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">At the peak of an action potential, open Na⁺ channels pull current <b>in</b> (a sink, −) while adjacent membrane pushes current <b>out</b> (a source, +). That in–out pair is a <span class="term">current dipole<span class="zhk">電流偶極子</span><span class="tip"><b>電流偶極子</b> — a paired current sink and source; the extracellular signature of a spike.</span></span>, its moment pointing along the axon.</span><span class="lang-zh">在動作電位峰值時，打開的 Na⁺ 通道把電流往內拉（形成電流匯，−），同時鄰近細胞膜把電流往外推（形成電流源，+）。這一進一出的配對就是一個<span class="term">電流偶極子<span class="tip"><b>電流偶極子</b> — 成對出現的電流匯與電流源，是 Spike 在胞外留下的電學特徵。</span></span>，偶極矩沿著軸突方向指向。</span></p>
+        <div class="sim-card" id="sim-m3-ap">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 3.2 · Action Potential Current Dipole &amp; Extracellular Waveform<small>互動實驗：觀察動作電位沿軸突傳導時的電流匯 (−) 與電流源 (+)，並移動胞外電極位置觀察雙相/三相 Spike 波形</small></div>
+            <span class="sim-badge">Source–Sink Loop</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas xtall" id="cv-m3-ap"></canvas></div>
+          <div class="sim-btns">
+            <button type="button" class="btn" id="btn-m3-play">❚❚ Pause 暫停</button>
+          </div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Electrode Position along Axon 電極位置</span><b id="val-m3-epos">50%</b></label>
+              <input type="range" id="sl-m3-epos" min="15" max="85" value="50">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Electrode Distance y 垂直距離</span><b id="val-m3-ey">30 µm</b></label>
+              <input type="range" id="sl-m3-ey" min="15" max="120" value="30">
+            </div>
+          </div>
+        </div>
+        <p class="prose"><span class="lang-en">Current closes a loop: in at the sink, along the axon inside, out at the source, back through the tissue. Your electrode records the extracellular leg. Because it is a dipole, \(\htmlClass{cq-pot}{\varphi}_{\text{spike}}\propto 1/\htmlClass{cq-dist}{r}^2\). Pyramidal cells, with dendrites and axon on opposite sides of the soma, form especially clean elongated dipoles — which is why their LFP is so measurable.</span><span class="lang-zh">電流會形成閉合迴路：從匯流入細胞、沿軸突內部流動、從源流出、再經由胞外組織流回。你的電極量測的正是胞外這一段迴路。由於它是偶極子，\(\htmlClass{cq-pot}{\varphi}_{\text{spike}}\propto 1/\htmlClass{cq-dist}{r}^2\)。錐體神經元（pyramidal cells）的樹突與軸突分居細胞體兩側，能形成特別工整的長條偶極，因此它們產生的 LFP 非常容易量測。</span></p>
+        <div class="check"><h4>Day 3 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m3" id="m3-c3"><span><span class="lang-en">I can draw the source/sink at the AP peak and explain the current dipole.</span><span class="lang-zh">我能畫出動作電位峰值時的電流源與電流匯，並解釋電流偶極子的迴路。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m3-d4">
+      <h3 class="day">Day 4 · The Distance Test<span class="zh">距離測試 — lab simulation</span></h3>
+      <span class="reading">Reading · synthesis day</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Start with a 100 µV spike at 50 µm. Watch a dipole (1/r²) collapse next to a monopole (1/r) against a 5–10 µV noise floor:</span><span class="lang-zh">假設在 50 µm 處有一個 100 µV 的 Spike，比較偶極子（1/r²）與單極子（1/r）在 5–10 µV 雜訊底層下的衰減速度：</span></p>
+        <table class="nb"><thead><tr><th>Distance</th><th>Monopole (LFP)</th><th>Dipole (spike)</th></tr></thead><tbody>
+          <tr><td>50 µm</td><td>100 µV</td><td>100 µV ✓</td></tr>
+          <tr><td>100 µm</td><td>50 µV</td><td>25 µV ✓</td></tr>
+          <tr><td>200 µm</td><td>25 µV</td><td>6.25 µV ⚠</td></tr>
+          <tr><td>400 µm</td><td>12.5 µV</td><td>1.56 µV ✗ buried</td></tr>
+        </tbody></table>
+        <div class="eq">$$\htmlClass{cq-pot}{\varphi}_{\text{spike}}\propto \dfrac{1}{\htmlClass{cq-dist}{r}^{2}} \qquad\qquad \htmlClass{cq-pot}{\varphi}_{\text{LFP}}\propto \dfrac{1}{\htmlClass{cq-dist}{r}}$$</div>
+        <div class="sim-card" id="sim-m3-sort">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 3.3 · Why Spike Sorting Works (Distance &amp; Noise Floor)<small>互動實驗：調整三顆神經元與電極的距離，觀察 1/r² 衰減如何讓遠處神經元沉入雜訊底層，使近場叢集可分離</small></div>
+            <span class="sim-badge">Noise Floor ~8 µV</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m3-sort"></canvas></div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Neuron A Distance (Teal)</span><b id="val-m3-n1">45 µm</b></label>
+              <input type="range" id="sl-m3-n1" min="30" max="350" value="45">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Neuron B Distance (Amber)</span><b id="val-m3-n2">75 µm</b></label>
+              <input type="range" id="sl-m3-n2" min="30" max="350" value="75">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Neuron C Distance (Coral)</span><b id="val-m3-n3">220 µm</b></label>
+              <input type="range" id="sl-m3-n3" min="30" max="350" value="220">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill good">Neuron A: <b id="ro-m3-n1">123 µV ✓</b></span>
+            <span class="stat-pill warn">Neuron B: <b id="ro-m3-n2">44 µV ✓</b></span>
+            <span class="stat-pill bad">Neuron C: <b id="ro-m3-n3">5.2 µV ✗ buried</b></span>
+          </div>
+        </div>
+        <p class="def prose"><span class="lang-en">The dipole spike drowns below the <span class="term">noise floor<span class="zhk">雜訊底層</span><span class="tip"><b>雜訊底層</b> — the ~5–10 µV level below which a signal is lost in noise.</span></span> by ~200–400 µm, so each electrode "sees" only a few dozen nearby cells — which is precisely why <b>spike sorting</b> is possible. If spikes travelled like LFP, thousands would overlap and sorting would be hopeless.</span><span class="lang-zh">偶極子型態的 Spike 在約 200–400 µm 處就會沉沒到<span class="term">雜訊底層<span class="tip"><b>雜訊底層</b> — 約 5–10 µV 的背景雜訊門檻，低於此值訊號就會被淹沒。</span></span>之下，因此每支電極只會「看見」周圍幾十顆近處細胞——這正是 <b>Spike Sorting</b> 得以成功的根本原因。如果 Spike 像 LFP 一樣傳那麼遠，數千顆細胞會重疊在一起，根本無法分離。</span></p>
+        <div class="check"><h4>Day 4 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m3" id="m3-c4"><span><span class="lang-en">I can compute spike decay with distance and explain why spike sorting works.</span><span class="lang-zh">我能計算 Spike 隨距離的衰減幅度，並解釋為什麼 Spike Sorting 能夠運作。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m3-sum">
+      <h3 class="day">Summary<span class="zh">模組總結 — broadcast and whisper</span></h3>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Moving 50 µm kills the spike but not theta because <b>spikes are dipoles</b> (1/r²) while <b>LFP is quasi-monopolar</b> (1/r). Geometry, not frequency, sets the detection range.</span><span class="lang-zh">移動 50 µm 會讓 Spike 消失但 Theta 仍在，是因為 <b>Spike 是偶極子</b>（1/r²）而 <b>LFP 近似單極子</b>（1/r）。決定偵測距離的是幾何形狀，而非頻率。</span></p>
+        <div class="note"><span class="lbl">Three modules, one framework</span><span class="txt"><span class="lang-en">M1 impedance sets noise · M2 position sets strength · <b>M3 geometry sets decay rate</b>.</span><span class="lang-zh">M1 阻抗決定雜訊 · M2 位置決定強度 · <b>M3 幾何形狀決定衰減速率</b>。</span></span></div>
+        <p class="cite">Sources: Griffiths §3.4; Gold et al. (2006); Buzsáki et al. (2012); Henze et al. (2000). See <a href="#refs">References</a>.</p>
+      </div>
+    </section>
+
+    <section id="m3-gr">
+      <div class="refcard"><span class="k">Related textbook · 相關章節</span>
+        <h4 class="ct" style="margin-top:4px">Griffiths §3.4 — Multipole Expansion 多極展開</h4>
+        <p class="prose" style="margin:.3em 0"><span class="lang-en">The formal engine for this whole module. Griffiths expands a localised charge distribution's potential as a series in 1/r: monopole (1/r) + dipole (1/r²) + quadrupole (1/r³) + … Each successive term decays faster. When total charge is zero the dipole term leads — the mathematical reason a spike is local and an LFP is not.</span><span class="lang-zh">本模組的正式數學引擎。Griffiths 將局部電荷分佈的電位展開為 1/r 級數：單極（1/r）+ 偶極（1/r²）+ 四極（1/r³）+ … 每一高階項都衰減得更快。當總電荷為零時由偶極項主導——這就是 Spike 侷限在局部、而 LFP 傳播甚遠的數學本質。</span></p>
+        <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §3.4 (book pp. 151–165). Chapter PDF in <code>Textbook/Chapters/03_Potentials.pdf</code>.</div>
+      </div>
+    </section>
+
+    <section id="m4-intro">
+      <div class="sec-tag"><span class="lang-en">Module 4 · Noise &amp; transport</span><span class="lang-zh">模組 4 · 雜訊與訊號傳輸</span></div>
+      <h2 class="mtitle">Noise &amp; Transport<span class="zh">雜訊與傳輸 — don't let your wire become an antenna</span></h2>
+      <p class="lead"><span class="lang-en">You finally see clean spikes — then a 60 Hz hum swallows them, or the amplitude mysteriously shrinks. Two enemies, two physical roots, two rules.</span><span class="lang-zh">你好不容易看到乾淨的 Spike——結果突然被 60 Hz 交流哼聲吞沒，或者振幅莫名其妙縮水。兩個敵人、兩個物理根源、兩條黃金法則。</span></p>
+      <table class="nb"><thead><tr><th>Problem</th><th>Symptom</th><th>Physical root</th></tr></thead><tbody>
+        <tr><td>EMI 電磁干擾</td><td>60/50 Hz hum</td><td>Faraday's law</td></tr>
+        <tr><td>Signal loss 訊號損失</td><td>amplitude drop, distortion</td><td>impedance mismatch</td></tr>
+      </tbody></table>
+      <div class="note"><span class="lbl">Two golden rules</span><span class="txt"><span class="lang-en">① Minimise loop <span class="cq-dist">area</span>. &nbsp; ② Match <span class="cq-med">impedance</span>.</span><span class="lang-zh">① 極小化迴路<span class="cq-dist">面積</span>。 &nbsp; ② 做好<span class="cq-med">阻抗</span>匹配。</span></span></div>
+    </section>
+
+    <section id="m4-d1">
+      <h3 class="day">Day 1 · The Loop is the Enemy<span class="zh">迴路是敵人 — Faraday's law</span></h3>
+      <span class="reading">Reading · Griffiths §7.2 · Feynman Vol II Ch 17</span>
+      <div class="concept">
+        <div class="eqlbl">Faraday's law</div>
+        <div class="eq">$$\htmlClass{cq-pot}{\mathcal E} \;=\; -\dfrac{d\htmlClass{cq-field}{\Phi_B}}{dt},\qquad \htmlClass{cq-field}{\Phi_B}=\int \htmlClass{cq-field}{\vec B}\cdot d\htmlClass{cq-dist}{\vec A}$$</div>
+        <div class="legend">
+          <span class="chip"><b class="cq-pot">■</b> ℰ — induced EMF 電動勢</span>
+          <span class="chip"><b class="cq-field">■</b> Φ_B — magnetic flux 磁通量</span>
+          <span class="chip"><b class="cq-dist">■</b> A — loop area 迴路面積</span>
+        </div>
+        <p class="def prose"><span class="lang-en">A changing <span class="cq-field">flux</span> through a loop drives an <span class="cq-pot">EMF</span>. The faster the field changes and the larger the loop <span class="cq-dist">area</span>, the bigger the induced voltage. Your signal-and-ground wires form a loop — a net, and the mains magnetic field lines are the fish.</span><span class="lang-zh">穿過迴路的<span class="cq-field">磁通量</span>只要隨時間變化，就會感應出<span class="cq-pot">電動勢</span>。磁場變化越快、迴路<span class="cq-dist">面積</span>越大，感應出的雜訊電壓就越大。你的訊號線與地線圍成的迴路就像一張漁網，市電磁力線就是網子抓到的魚。</span></p>
+        <div class="eqlbl">Order-of-magnitude noise (B≈1 µT, A=100 cm², f=60 Hz)</div>
+        <div class="eq">$$\htmlClass{cq-pot}{\mathcal E} \;\approx\; 2\pi \htmlClass{cq-med}{f}\,\htmlClass{cq-field}{B}\,\htmlClass{cq-dist}{A} \;\approx\; 4\ \mu\text{V}$$</div>
+        <p class="prose"><span class="lang-en">4 µV sounds small — but it is a continuous sine sitting on a 50–100 µV spike, and a bigger loop or a closer power line pushes it to tens or hundreds of µV.</span><span class="lang-zh">4 µV 聽起來不大——但它是一個持續疊加在 50–100 µV Spike 上的正弦波，只要迴路稍大或靠近電源線，就會暴增到數十甚至數百 µV。</span></p>
+        <div class="dual">
+          <div class="tabs"><button class="on" type="button">Griffiths · formal</button><button type="button">Feynman · intuitive</button></div>
+          <div class="pane on">
+            <div class="who">Griffiths §7.2 — electromagnetic induction</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Griffiths presents Faraday's experiments and states the universal flux rule: whenever the flux through a loop changes — by moving the loop, moving the magnet, or changing the field — an EMF \(\mathcal E=-d\Phi/dt\) appears, its sign set by Lenz's law to oppose the change. He then introduces the induced, non-conservative electric field with \(\nabla\times\vec E=-\partial\vec B/\partial t\).</span><span class="lang-zh">Griffiths 透過法拉第實驗提出普適的磁通量法則：無論是移動線圈、移動磁鐵或改變磁場，只要穿過迴路的磁通量改變，就會產生電動勢 \(\mathcal E=-d\Phi/dt\)，方向由冷次定律決定以抵抗變化；接著引入非保守感應電場 \(\nabla\times\vec E=-\partial\vec B/\partial t\)。</span></p>
+            <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §7.2 Electromagnetic Induction.</div>
+          </div>
+          <div class="pane">
+            <div class="who">Feynman — the "flux rule"</div>
+            <p class="prose" style="margin:.2em 0"><span class="lang-en">Feynman states the same rule plainly and then spends the chapter asking <i>why</i> one simple rule covers both a moving wire and a changing field — a subtlety worth savouring.</span><span class="lang-zh">費曼用極平實的語言敘述同一條法則，並花整章探討「為什麼同一條簡單規則能同時涵蓋移動導線與變化磁場兩種截然不同的機制」——非常值得細細品味。</span></p>
+            <div class="zhq">「……電動勢等於穿過一個傳導電路的磁通量變化率。讓我們來看看能否理解其中的原因。」<span class="cap">圖 17-1：假如通量是由於改變電路面積而變化，則在迴路中會產生電動勢。 — 費曼物理學講義 II，冊2《介電質、磁與感應定律》，第17章 §17-1 感應現象，書頁 206（天下文化掃描本，手動轉寫）。</span></div>
+          </div>
+        </div>
+        <div class="analogy"><span class="lang-en"><span class="lbl">Try it &mdash;</span> plug a bare BNC into a scope, coil it into a big loop → huge 60 Hz; straighten it → the hum vanishes. Faraday's law, live.</span><span class="lang-zh"><span class="lbl">動手試試 &mdash;</span> 把一條裸露的 BNC 線接上示波器，捲成一個大圈 → 出現巨大的 60 Hz 雜訊；把它拉直併攏 → 哼聲瞬間消失。這就是活生生的法拉第定律。</span></div>
+        <div class="check"><h4>Day 1 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m4" id="m4-c1"><span><span class="lang-en">I can state Faraday's law and why loop area is the key knob.</span><span class="lang-zh">我能說出法拉第感應定律，並解釋為什麼「迴路面積」是控制雜訊的關鍵旋鈕。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m4-d2">
+      <h3 class="day">Day 2 · The Wisdom of Twisted Pairs<span class="zh">雙絞線的智慧</span></h3>
+      <span class="reading">Reading · practical application day</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">You cannot shrink the cable to zero, so instead of killing the area you kill the <b>net flux</b>. Twist signal and ground together: each twist is a small loop, and adjacent loops wind in opposite directions.</span><span class="lang-zh">你無法把電纜面積縮到零，所以與其消滅面積，不如消滅<b>淨磁通量</b>。把訊號線與地線絞在一起：每一個絞節都是小迴路，而且相鄰迴路的繞向正好相反。</span></p>
+        <div class="eq">$$\htmlClass{cq-field}{\Phi}_{\text{total}} \;=\; \sum_i \htmlClass{cq-field}{\Phi_i} \;\approx\; 0 \qquad(\text{alternating }+\Phi,\,-\Phi,\,+\Phi,\dots)$$</div>
+        <p class="def prose"><span class="lang-en">Opposite winding means the captured <span class="cq-field">flux</span> alternates sign, so a tight, uniform <span class="term">twisted pair<span class="zhk">雙絞線</span><span class="tip"><b>雙絞線</b> — signal and ground twisted together so alternating loops cancel induced flux.</span></span> sums to ≈ 0: no net EMF, no hum. Rule of thumb: 1–2 twists per cm. A coaxial cable solves it differently — the outer shield is a Faraday cage — but twisted pairs win for freely-moving animals.</span><span class="lang-zh">相反的繞向讓相鄰迴路捕捉到的<span class="cq-field">磁通量</span>正負交替，因此緊密均勻的<span class="term">雙絞線<span class="tip"><b>雙絞線</b> — 訊號線與地線互絞，使相鄰小迴路的感應磁通正負相消。</span></span>總磁通量 ≈ 0：沒有淨電動勢，也就沒有 60 Hz 哼聲。經驗法則：每公分 1–2 絞。同軸電纜則靠外層金屬屏蔽層（法拉第籠）解決，但對自由活動的動物來說，輕軟的雙絞線更勝一籌。</span></p>
+        <div class="sim-card" id="sim-m4-faraday">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 4.1 · Faraday's Law &amp; Twisted-Pair Flux Cancellation<small>互動實驗：切換單迴路與雙絞線模式，調整絞合密度，觀察 60 Hz 交流磁場如何在示波器上被消除</small></div>
+            <span class="sim-badge">ℰ = −dΦ_B/dt</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas tall" id="cv-m4-faraday"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m4-wire">
+              <button type="button" class="on" data-wmode="loop">Open Loop 開放迴路</button>
+              <button type="button" data-wmode="twist">Twisted Pair 雙絞線</button>
+              <button type="button" data-wmode="coax">Coaxial Shield 同軸屏蔽</button>
+            </div>
+          </div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>Loop Area / Twist Density 迴路面積或絞數</span><b id="val-m4-loop">100 cm²</b></label>
+              <input type="range" id="sl-m4-loop" min="1" max="100" value="70">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">Net Flux Φ_net: <b id="ro-m4-flux">100%</b></span>
+            <span class="stat-pill bad" id="pill-m4-emf">60 Hz Hum ℰ: <b id="ro-m4-emf">140 µV_pp</b></span>
+          </div>
+        </div>
+        <div class="check"><h4>Day 2 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m4" id="m4-c2"><span><span class="lang-en">I can explain how a twisted pair cancels flux and how to make a good one.</span><span class="lang-zh">我能解釋雙絞線如何透過正負磁通抵銷雜訊，以及如何製作合格的雙絞線。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m4-d3">
+      <h3 class="day">Day 3 · The Cable is a Spring<span class="zh">纜線是彈簧 — transmission-line theory</span></h3>
+      <span class="reading">Reading · Cheng Ch 9 · Feynman Vol II Ch 22</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">At high frequency a cable is not an ideal wire but a chain of inductors and capacitors — a spring down which signals travel as waves. Each line has a <span class="term">characteristic impedance<span class="zhk">特性阻抗</span><span class="tip"><b>特性阻抗</b> — a cable's intrinsic Z₀ = √(L/C); 50 Ω or 75 Ω for common coax.</span></span>:</span><span class="lang-zh">在高頻下，電纜不是理想導線，而是一連串電感與電容組成的鏈條——像一根彈簧，訊號以波動形式沿著它傳播。每條傳輸線都有其固有的<span class="term">特性阻抗<span class="tip"><b>特性阻抗</b> — 傳輸線固有阻抗 Z₀ = √(L/C)，常見同軸電纜為 50 Ω 或 75 Ω。</span></span>：</span></p>
+        <div class="eq">$$\htmlClass{cq-med}{Z_0} \;=\; \sqrt{\dfrac{\htmlClass{cq-med}{L}}{\htmlClass{cq-med}{C}}} \qquad\qquad \Gamma \;=\; \dfrac{\htmlClass{cq-med}{Z_2}-\htmlClass{cq-med}{Z_1}}{\htmlClass{cq-med}{Z_2}+\htmlClass{cq-med}{Z_1}}$$</div>
+        <p class="def prose"><span class="lang-en">Where two <span class="cq-med">impedances</span> meet unequal, part of the signal reflects — the <span class="term">reflection coefficient<span class="zhk">反射係數</span><span class="tip"><b>反射係數</b> — fraction of the wave reflected at a mismatch; Γ = (Z₂−Z₁)/(Z₂+Z₁).</span></span> Γ. Connect a ~1 MΩ electrode straight to a 50 Ω cable and Γ ≈ −1: almost total reflection, signal lost.</span><span class="lang-zh">當兩種不同的<span class="cq-med">阻抗</span>相接時，部分訊號會被反射回去——由<span class="term">反射係數<span class="tip"><b>反射係數</b> — 阻抗不匹配處的反射比例，Γ = (Z₂−Z₁)/(Z₂+Z₁)。</span></span> Γ 決定。把 ~1 MΩ 的高阻抗電極直接接到 50 Ω 電纜，Γ ≈ −1：訊號幾乎完全反射損耗。</span></p>
+        <div class="note"><span class="lbl">Why the headstage exists</span><span class="txt"><span class="lang-en">It converts impedance — huge input Z (matches the electrode), tiny output Z (drives the cable). Never skip it.</span><span class="lang-zh">它扮演阻抗轉換器——極高的輸入阻抗（不消耗電極微弱電壓）、極低的輸出阻抗（輕鬆驅動電纜不反射）。絕對不能省去 Headstage。</span></span></div>
+        <div class="sim-card" id="sim-m4-tline">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 4.2 · Transmission Line Reflection &amp; Headstage Buffer<small>互動實驗：切換有無 Headstage 緩衝放大器，觀察阻抗不匹配如何造成脈衝反射與訊號損失</small></div>
+            <span class="sim-badge">Γ = (Z₂−Z₁)/(Z₂+Z₁)</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas short" id="cv-m4-tline"></canvas></div>
+          <div class="sim-btns">
+            <div class="seg" id="seg-m4-hs">
+              <button type="button" class="on" data-hs="off">Direct (No Headstage)</button>
+              <button type="button" data-hs="on">With Headstage 接上前置緩衝器</button>
+            </div>
+            <button type="button" class="btn" id="btn-m4-pulse">Send Spike Pulse 發送脈衝</button>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill">Source Z₁: <b id="ro-m4-z1">1 MΩ</b></span>
+            <span class="stat-pill">Cable Z₂: <b id="ro-m4-z2">50 Ω</b></span>
+            <span class="stat-pill bad" id="pill-m4-gam">Reflection Γ: <b id="ro-m4-gam">−0.999</b></span>
+            <span class="stat-pill bad" id="pill-m4-tx">Transmitted: <b id="ro-m4-tx">0.01%</b></span>
+          </div>
+        </div>
+        <div class="check"><h4>Day 3 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m4" id="m4-c3"><span><span class="lang-en">I understand impedance mismatch → reflection, and why a headstage is required.</span><span class="lang-zh">我理解阻抗不匹配如何導致反射損耗，以及為什麼必須使用 Headstage 前置緩衝器。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m4-d4">
+      <h3 class="day">Day 4 · The Hidden Cost of Filters<span class="zh">濾波器的隱藏代價</span></h3>
+      <span class="reading">Reading · signal-processing fundamentals</span>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Filters clean your data but charge a price. Chief cost: <span class="term">phase shift<span class="zhk">相位偏移</span><span class="tip"><b>相位偏移</b> — a frequency-dependent time delay a filter adds, which distorts waveform shape.</span></span> — a frequency-dependent delay that warps spike shape (a 300 Hz high-pass delays 300 Hz by ~90°/0.8 ms but 3 kHz by only ~6°).</span><span class="lang-zh">濾波器能清理資料，但需要付出代價。最大的代價就是<span class="term">相位偏移<span class="tip"><b>相位偏移</b> — 濾波器對不同頻率施加不同時間延遲，進而扭曲波形形狀。</span></span>——隨頻率而異的時間偏移會扭曲 Spike 波形（300 Hz 高通濾波對 300 Hz 造成約 90°/0.8 ms 的相移，對 3 kHz 卻只有約 6°）。</span></p>
+        <p class="prose"><span class="lang-en">The fix for offline work is <b>zero-phase filtering</b>: filter forward, then backward, so the phase shifts cancel.</span><span class="lang-zh">離線分析的解法是<b>零相位濾波（zero-phase filtering）</b>：先正向濾波一次，再反向濾波一次，讓兩次的相位偏移完美抵銷。</span></p>
+        <div class="sim-card" id="sim-m4-filter">
+          <div class="sim-head">
+            <div class="sim-title">Interactive Lab 4.3 · Filter Phase Shift vs. Zero-Phase (filtfilt)<small>互動實驗：調整高通濾波截止頻率，比較「單向因果濾波」造成的波形扭曲與時間偏移，以及「零相位濾波」的修正效果</small></div>
+            <span class="sim-badge">Causal vs. filtfilt()</span>
+          </div>
+          <div class="sim-canvas-wrap"><canvas class="sim-canvas" id="cv-m4-filt"></canvas></div>
+          <div class="sim-ctrls">
+            <div class="sim-ctrl">
+              <label><span>High-pass Cutoff 高通截止頻率</span><b id="val-m4-fc">300 Hz</b></label>
+              <input type="range" id="sl-m4-fc" min="50" max="1000" step="10" value="300">
+            </div>
+            <div class="sim-ctrl">
+              <label><span>Filter Order 濾波階數</span><b id="val-m4-ord">2nd order</b></label>
+              <input type="range" id="sl-m4-ord" min="1" max="4" step="1" value="2">
+            </div>
+          </div>
+          <div class="sim-readout">
+            <span class="stat-pill warn">Causal Peak Shift: <b id="ro-m4-shift">−0.18 ms</b></span>
+            <span class="stat-pill good">filtfilt() Shift: <b id="ro-m4-zpshift">0.00 ms</b></span>
+            <span class="stat-pill">Ringing / Distortion: <b id="ro-m4-dist">Moderate</b></span>
+          </div>
+        </div>
+        <pre class="ascii"># MATLAB:  filtfilt()
+# Python:  scipy.signal.filtfilt()
+# Idea: filter once forward, once backward -> phase shifts cancel,
+#       only the amplitude response remains. Offline only (needs the whole trace).</pre>
+        <p class="prose muted" style="font-size:14px"><span class="lang-en">Consequences: absolute spike shape depends on the filter, cross-lab waveforms are not directly comparable, and timestamps can carry sub-millisecond offsets. Document type, order, and cutoffs.</span><span class="lang-zh">實務後果：Spike 的絕對波形會取決於濾波器設定、不同實驗室的波形不能直接比較、時間戳記也可能出現次毫秒級偏移。務必記錄濾波器類型、階數與截止頻率。</span></p>
+        <div class="check"><h4>Day 4 checkpoint</h4>
+          <label><input type="checkbox" class="ck" data-mod="m4" id="m4-c4"><span><span class="lang-en">I can explain filter phase shift and when to use zero-phase filtering.</span><span class="lang-zh">我能解釋濾波器的相位偏移效應，以及何時該使用零相位濾波（`filtfilt`）。</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="m4-sum">
+      <h3 class="day">Summary<span class="zh">模組總結 — protecting your signal</span></h3>
+      <div class="concept">
+        <p class="prose"><span class="lang-en">Rule ① minimise loop area (twisted pairs) beats Faraday-induced hum; rule ② match impedance (headstage) beats reflection loss; and filters must be handled with respect for phase.</span><span class="lang-zh">法則 ① 縮小迴路面積（雙絞線）打敗法拉第 60 Hz 哼聲；法則 ② 阻抗匹配（Headstage）打敗傳輸反射損耗；而使用濾波器時務必敬畏相位偏移。</span></p>
+        <figure class="fig" style="margin:18px 0">
+          <svg viewBox="0 0 720 150" style="width:100%;max-width:700px;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px" aria-label="Four-module electrophysiology physics pipeline">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L10,5 L0,9 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <g font-family="Nunito Sans, sans-serif" text-anchor="middle">
+              <rect x="14" y="26" width="144" height="84" rx="10" fill="var(--paper3)" stroke="var(--c-med)" stroke-width="1.8"/>
+              <text x="86" y="49" font-size="11" font-weight="700" fill="var(--c-med)">MODULE 1</text>
+              <text x="86" y="69" font-size="13.5" font-weight="700" fill="var(--ink)">Impedance |Z|</text>
+              <text x="86" y="88" font-size="11" fill="var(--ink2)">Sets noise floor</text>
+              <text x="86" y="102" font-size="10" fill="var(--ink3)">設定熱雜訊底層</text>
+
+              <line x1="158" y1="68" x2="188" y2="68" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+              <rect x="192" y="26" width="144" height="84" rx="10" fill="var(--paper3)" stroke="var(--c-field)" stroke-width="1.8"/>
+              <text x="264" y="49" font-size="11" font-weight="700" fill="var(--c-field)">MODULE 2</text>
+              <text x="264" y="69" font-size="13.5" font-weight="700" fill="var(--ink)">Volume Cond.</text>
+              <text x="264" y="88" font-size="11" fill="var(--ink2)">Sets signal strength</text>
+              <text x="264" y="102" font-size="10" fill="var(--ink3)">決定體積傳導強度</text>
+
+              <line x1="336" y1="68" x2="366" y2="68" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+              <rect x="370" y="26" width="144" height="84" rx="10" fill="var(--paper3)" stroke="var(--c-pot)" stroke-width="1.8"/>
+              <text x="442" y="49" font-size="11" font-weight="700" fill="var(--c-pot)">MODULE 3</text>
+              <text x="442" y="69" font-size="13.5" font-weight="700" fill="var(--ink)">Dipole (1/r²)</text>
+              <text x="442" y="88" font-size="11" fill="var(--ink2)">Spatial selectivity</text>
+              <text x="442" y="102" font-size="10" fill="var(--ink3)">空間選擇性與分離</text>
+
+              <line x1="514" y1="68" x2="544" y2="68" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+              <rect x="548" y="26" width="158" height="84" rx="10" fill="var(--paper3)" stroke="var(--teal)" stroke-width="2"/>
+              <text x="627" y="49" font-size="11" font-weight="700" fill="var(--teal)">MODULE 4</text>
+              <text x="627" y="69" font-size="13.5" font-weight="700" fill="var(--ink)">Transport &amp; Filter</text>
+              <text x="627" y="88" font-size="11" fill="var(--ink2)">Signal integrity</text>
+              <text x="627" y="102" font-size="10" fill="var(--ink3)">抗干擾與波形保真</text>
+            </g>
+          </svg>
+          <figcaption>Complete electrophysiology signal chain · 四個模組的完整物理串接</figcaption>
+        </figure>
+        <p class="prose"><span class="lang-en">Physics tells you <i>why</i>; engineering tells you <i>how</i>. The real learning is solving your first 60 Hz problem yourself — coil a cable, watch the hum, straighten it, watch it go.</span><span class="lang-zh">物理告訴你<b>為什麼（why）</b>，工程告訴你<b>怎麼做（how）</b>。真正的學習發生在你親手解決第一個 60 Hz 雜訊的那一刻——把線捲起來看雜訊飆高，再拉直看它消失。</span></p>
+        <p class="cite">Sources: Griffiths §7.2; Cheng §9; Feynman Vol II Ch 17, 22; Horowitz &amp; Hill (2015); Oppenheim &amp; Schafer (2009). See <a href="#refs">References</a>.</p>
+      </div>
+    </section>
+
+    <section id="m4-gr">
+      <div class="refcard"><span class="k">Related textbook · 相關章節</span>
+        <h4 class="ct" style="margin-top:4px">Griffiths §7.2 — Electromagnetic Induction 電磁感應</h4>
+        <p class="prose" style="margin:.3em 0"><span class="lang-en">The formal source for Day 1. Griffiths walks Faraday's three experiments to the flux rule \(\mathcal E=-d\Phi/dt\), Lenz's law for the sign, and the induced electric field \(\nabla\times\vec E=-\partial\vec B/\partial t\) — the curl equation you met in Module 0, now doing damage in your rig.</span><span class="lang-zh">Day 1 的正式教科書出處。Griffiths 透過法拉第的三個經典實驗推導出磁通量法則 \(\mathcal E=-d\Phi/dt\)、冷次定律的正負號，以及感應電場 \(\nabla\times\vec E=-\partial\vec B/\partial t\)——也就是你在模組 0 見過的旋度方程式，如今正在你的紀錄儀器裡搗亂。</span></p>
+        <div class="cite">Griffiths, D. J. (2017). <i>Introduction to Electrodynamics</i> (4th ed.), §7.2 (book pp. 311–331). Chapter PDF in <code>Textbook/Chapters/07_Electrodynamics.pdf</code>.</div>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-tag">Reference</div>
+      <h2 class="mtitle">Glossary 術語表</h2>
+      <table class="nb"><thead><tr><th>Term (EN)</th><th>繁體中文</th><th>One-line meaning</th></tr></thead><tbody id="glossBody">
+        <tr><td>Gradient</td><td>梯度</td><td><span class="lang-en">Vector pointing uphill in a scalar field; its length is the steepness. E = −∇φ.</span><span class="lang-zh">純量場中指向上坡的向量，長度代表坡度陡峭程度。E = −∇φ。</span></td></tr>
+        <tr><td>Divergence</td><td>散度</td><td><span class="lang-en">Net outflow per point; a source (+) or sink (−). ∇·E = ρ/ε₀.</span><span class="lang-zh">某一點的淨流出量；正為源 (+)，負為匯 (−)。∇·E = ρ/ε₀。</span></td></tr>
+        <tr><td>Curl</td><td>旋度</td><td><span class="lang-en">Local rotation of a field; does a tiny paddle-wheel spin? ∇×E = −∂B/∂t.</span><span class="lang-zh">場在局部的旋轉程度；小風車放進去會不會自轉？∇×E = −∂B/∂t。</span></td></tr>
+        <tr><td>Electrostatic equilibrium</td><td>靜電平衡</td><td><span class="lang-en">Charges have rearranged so the field inside a conductor is zero.</span><span class="lang-zh">電荷重新排列完畢，使導體內部電場為零的狀態。</span></td></tr>
+        <tr><td>Capacitance</td><td>電容</td><td><span class="lang-en">Charge stored per volt; C = εA/d.</span><span class="lang-zh">每伏特電壓所能儲存的電荷量；C = εA/d。</span></td></tr>
+        <tr><td>Impedance</td><td>阻抗</td><td><span class="lang-en">AC generalisation of resistance; |Z_C| = 1/(ωC).</span><span class="lang-zh">電阻在交流電路中的推廣，隨頻率變化；|Z_C| = 1/(ωC)。</span></td></tr>
+        <tr><td>Electrical double layer</td><td>電雙層</td><td><span class="lang-en">Nanometre ion layer at the electrode–electrolyte interface; acts as a capacitor.</span><span class="lang-zh">電極與電解質介面處的奈米級離子層，作用如電容器。</span></td></tr>
+        <tr><td>Current density</td><td>電流密度</td><td><span class="lang-en">Current per unit area at a point; J = σE.</span><span class="lang-zh">空間中某點單位截面積通過的電流；J = σE。</span></td></tr>
+        <tr><td>Conductivity</td><td>電導率</td><td><span class="lang-en">How easily a medium passes current; brain ≈ 0.3 S/m.</span><span class="lang-zh">介質讓電流通過的容易程度；腦組織約 0.3 S/m。</span></td></tr>
+        <tr><td>Anisotropy</td><td>各向異性</td><td><span class="lang-en">Conductivity depends on direction (e.g. white-matter tracts).</span><span class="lang-zh">電導率隨方向不同而異（例如白質神經纖維束）。</span></td></tr>
+        <tr><td>Volume conduction</td><td>體積傳導</td><td><span class="lang-en">Current spreading through 3-D tissue, not along wires.</span><span class="lang-zh">電流在三維生物組織中立體擴散，而非侷限於導線。</span></td></tr>
+        <tr><td>Monopole</td><td>單極子</td><td><span class="lang-en">Net point source; potential falls as 1/r.</span><span class="lang-zh">單一淨點源；電位隨距離按 1/r 衰減。</span></td></tr>
+        <tr><td>Dipole</td><td>偶極子</td><td><span class="lang-en">Equal ± pair; potential falls as 1/r².</span><span class="lang-zh">一對等量異號電荷；電位隨距離按 1/r² 衰減。</span></td></tr>
+        <tr><td>Local field potential (LFP)</td><td>局部場電位</td><td><span class="lang-en">Far-field sum of many slow synaptic currents.</span><span class="lang-zh">大量遠處慢速突觸電流疊加而成的遠場電位。</span></td></tr>
+        <tr><td>Electromotive force (EMF)</td><td>電動勢</td><td><span class="lang-en">Work per unit charge around a loop; ℰ = −dΦ/dt.</span><span class="lang-zh">單位電荷繞迴路一圈所獲得的功；ℰ = −dΦ/dt。</span></td></tr>
+        <tr><td>Magnetic flux</td><td>磁通量</td><td><span class="lang-en">Field threading a loop; Φ = ∫B·dA.</span><span class="lang-zh">穿過迴路面積的磁場總量；Φ = ∫B·dA。</span></td></tr>
+        <tr><td>Twisted pair</td><td>雙絞線</td><td><span class="lang-en">Signal + ground twisted so alternating loops cancel net flux.</span><span class="lang-zh">訊號線與地線互絞，使相鄰迴路感應磁通正負相消。</span></td></tr>
+        <tr><td>Characteristic impedance</td><td>特性阻抗</td><td><span class="lang-en">A cable's intrinsic Z₀ = √(L/C); 50 Ω / 75 Ω typical.</span><span class="lang-zh">傳輸線固有阻抗 Z₀ = √(L/C)，常見為 50 Ω 或 75 Ω。</span></td></tr>
+        <tr><td>Reflection coefficient</td><td>反射係數</td><td><span class="lang-en">Fraction reflected at a mismatch; Γ = (Z₂−Z₁)/(Z₂+Z₁).</span><span class="lang-zh">阻抗不匹配處被反射回來的波形比例；Γ = (Z₂−Z₁)/(Z₂+Z₁)。</span></td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="refs">
+      <div class="sec-tag">Reference</div>
+      <h2 class="mtitle">References 參考文獻</h2>
+      <p class="muted">APA 6th edition. Primary textbooks in the folder: Griffiths (English) and Feynman (English Vol. II + 天下文化 繁體中文 scanned edition).</p>
+      <div class="prose" id="refList" style="font-family:var(--sansUI);font-size:13.5px;line-height:1.9">
+        <p>Buzsáki, G. (2004). Large-scale recording of neuronal ensembles. <i>Nature Neuroscience, 7</i>(5), 446–451. https://doi.org/10.1038/nn1233</p>
+        <p>Buzsáki, G., Anastassiou, C. A., &amp; Koch, C. (2012). The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes. <i>Nature Reviews Neuroscience, 13</i>(6), 407–420. https://doi.org/10.1038/nrn3241</p>
+        <p>Cheng, D. K. (1989). <i>Field and wave electromagnetics</i> (2nd ed.). Addison-Wesley.</p>
+        <p>Einevoll, G. T., Kayser, C., Logothetis, N. K., &amp; Panzeri, S. (2013). Modelling and analysis of local field potentials for studying the function of cortical circuits. <i>Nature Reviews Neuroscience, 14</i>(11), 770–785. https://doi.org/10.1038/nrn3599</p>
+        <p>Feynman, R. P., Leighton, R. B., &amp; Sands, M. (1964). <i>The Feynman lectures on physics, Vol. II: Mainly electromagnetism and matter</i>. Addison-Wesley.</p>
+        <p>費曼, R. P.、雷頓, R. B.、山德士, M.（2013）。<i>費曼物理學講義 II：電磁與物質</i>（共四冊）。天下文化。</p>
+        <p>Gold, C., Henze, D. A., Koch, C., &amp; Buzsáki, G. (2006). On the origin of the extracellular action potential waveform: A modeling study. <i>Journal of Neurophysiology, 95</i>(5), 3113–3128. https://doi.org/10.1152/jn.00979.2005</p>
+        <p>Griffiths, D. J. (2017). <i>Introduction to electrodynamics</i> (4th ed.). Cambridge University Press.</p>
+        <p>Ludwig, K. A., Uram, J. D., Yang, J., Martin, D. C., &amp; Kipke, D. R. (2006). Chronic neural recordings using silicon microelectrode arrays electrochemically deposited with a PEDOT film. <i>Journal of Neural Engineering, 3</i>(1), 59–70. https://doi.org/10.1088/1741-2560/3/1/007</p>
+        <p>Nunez, P. L., &amp; Srinivasan, R. (2006). <i>Electric fields of the brain: The neurophysics of EEG</i> (2nd ed.). Oxford University Press.</p>
+        <p>Oppenheim, A. V., &amp; Schafer, R. W. (2009). <i>Discrete-time signal processing</i> (3rd ed.). Prentice Hall.</p>
+      </div>
+      <p class="cite">Section-level source pointers appear on each concept card. Chinese Feynman citations give 冊 (volume) and 書頁 (book page) from the scanned 天下文化 edition; those pages are images, transcribed by hand.</p>
+    </section>
+
+    <div class="foot"><span class="lang-en">Built as a single self-contained HTML file · equations by KaTeX · colour palette: Okabe &amp; Ito (colour-blind-safe) · progress stored locally in your browser.</span><span class="lang-zh">單一獨立 HTML 學習檔 · 數學公式由 KaTeX 渲染 · Okabe &amp; Ito 色盲友善配色 · 學習進度自動儲存在瀏覽器本機。</span></div>
+  </main>
+</div>
+
+<script>
+/* ============ theme + colour toggles ============ */
+(function(){
+  var root=document.documentElement;
+  try{
+    if(localStorage.ep_theme==='dark') root.setAttribute('data-theme','dark');
+    if(localStorage.ep_mono==='1') root.classList.add('mono');
+    if(localStorage.ep_lang==='zh') root.setAttribute('data-lang','zh');
+  }catch(e){}
+  function syncTheme(){var d=root.getAttribute('data-theme')==='dark';document.getElementById('themeTxt').textContent=d?'Light':'Dark';}
+  function syncColor(){document.getElementById('colorTxt').textContent=root.classList.contains('mono')?'Colour off':'Colour on';}
+  function syncLang(){
+    var z=root.getAttribute('data-lang')==='zh';
+    document.getElementById('langTxt').textContent=z?'EN':'繁中';
+    root.setAttribute('lang',z?'zh-Hant':'en');
+  }
+  document.getElementById('themeBtn').onclick=function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d)root.removeAttribute('data-theme');else root.setAttribute('data-theme','dark');
+    try{localStorage.ep_theme=d?'light':'dark';}catch(e){}
+    syncTheme(); window.dispatchEvent(new Event('resize'));
+  };
+  document.getElementById('colorBtn').onclick=function(){
+    root.classList.toggle('mono');
+    try{localStorage.ep_mono=root.classList.contains('mono')?'1':'0';}catch(e){}
+    syncColor(); window.dispatchEvent(new Event('resize'));
+  };
+  document.getElementById('langBtn').onclick=function(){
+    var z=root.getAttribute('data-lang')==='zh';
+    if(z)root.removeAttribute('data-lang');else root.setAttribute('data-lang','zh');
+    try{localStorage.ep_lang=z?'en':'zh';}catch(e){}
+    syncLang(); window.dispatchEvent(new Event('resize'));
+  };
+  syncTheme();syncColor();syncLang();
+  document.getElementById('menuBtn').onclick=function(){document.getElementById('sidebar').classList.toggle('open');};
+})();
+
+/* ============ dual-source tabs (delegated) ============ */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.dual .tabs button'); if(!b) return;
+  var dual=b.closest('.dual'); var i=[].indexOf.call(b.parentNode.children,b);
+  dual.querySelectorAll('.tabs button').forEach(function(x,j){x.classList.toggle('on',j===i);});
+  dual.querySelectorAll('.pane').forEach(function(p,j){p.classList.toggle('on',j===i);});
+});
+
+/* ============ progress checkboxes ============ */
+(function(){
+  var store={}; try{store=JSON.parse(localStorage.ep_prog||'{}');}catch(e){}
+  function save(){try{localStorage.ep_prog=JSON.stringify(store);}catch(e){}}
+  function refresh(){
+    var all=document.querySelectorAll('input.ck'); var done=0;
+    var per={};
+    all.forEach(function(c){
+      var m=c.dataset.mod; per[m]=per[m]||{d:0,t:0}; per[m].t++;
+      if(c.checked){done++;per[m].d++;c.closest('label').classList.add('done');}
+      else c.closest('label').classList.remove('done');
+    });
+    var pct=all.length?Math.round(done/all.length*100):0;
+    document.getElementById('progFill').style.width=pct+'%';
+    document.getElementById('progPct').textContent=pct+'%';
+    ['m0','m1','m2','m3','m4'].forEach(function(m){
+      var b=document.getElementById('badge-'+m); if(b&&per[m])b.textContent=per[m].d+'/'+per[m].t;
+    });
+  }
+  document.addEventListener('change',function(e){
+    var c=e.target; if(!c.classList||!c.classList.contains('ck'))return;
+    store[c.id]=c.checked; save(); refresh();
+  });
+  window.__initChecks=function(){
+    document.querySelectorAll('input.ck').forEach(function(c){ if(store[c.id])c.checked=true; });
+    refresh();
+  };
+})();
+
+/* ============ sidebar filter + active highlight ============ */
+(function(){
+  var input=document.getElementById('search');
+  input.addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase();
+    document.querySelectorAll('.sidebar .nav-sub a, .sidebar .nav-flat a').forEach(function(a){
+      a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+    });
+    document.querySelectorAll('.sidebar .nav-mod').forEach(function(m){
+      var any=[].some.call(m.querySelectorAll('.nav-sub a'),function(a){return a.style.display!=='none';});
+      m.querySelector('.nm-head').style.opacity=(!q||any)?'1':'.35';
+    });
+  });
+  window.__initScrollSpy=function(){
+    if(!('IntersectionObserver' in window))return;
+    var links=[].slice.call(document.querySelectorAll('.sidebar .nav-sub a'));
+    var map={}; links.forEach(function(a){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el)map[id]=a;});
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active');});
+          var a=map[en.target.id]; if(a)a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-52px 0px -70% 0px',threshold:0});
+    Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+  };
+})();
+
+/* ============ animated vector fields (Module 0) ============ */
+(function(){
+  function cssvar(el,name){return getComputedStyle(el).getPropertyValue(name).trim();}
+  function arrow(ctx,x,y,vx,vy,len,col){
+    if(len<2.5)return;
+    var a=Math.atan2(vy,vx);
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len);ctx.stroke();
+    var hx=x+Math.cos(a)*len,hy=y+Math.sin(a)*len;
+    ctx.beginPath();ctx.moveTo(hx,hy);
+    ctx.lineTo(hx-Math.cos(a-.5)*4.2,hy-Math.sin(a-.5)*4.2);
+    ctx.lineTo(hx-Math.cos(a+.5)*4.2,hy-Math.sin(a+.5)*4.2);
+    ctx.closePath();ctx.fill();
+  }
+  window.__initFields=function(){
+    document.querySelectorAll('canvas.vfield').forEach(function(cv){
+      var type=cv.dataset.type, ctx=cv.getContext('2d');
+      // divergence: mode.v=1 (source +) / 0 (sink -); gradient: mode.v=1 (E=-∇φ downhill) / 0 (+∇φ uphill)
+      var mode={v:1};
+      var W,H,cx,cy,parts=[],DPR=Math.min(window.devicePixelRatio||1,2);
+      function fit(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);cx=W/2;cy=H/2;}
+      // Physically accurate vector fields returning [vx, vy, mag] where mag is true relative magnitude
+      function field(x,y){
+        var dx=x-cx, dy=y-cy, r=Math.hypot(dx,dy)+1e-3;
+        if(type==='gradient'){
+          // Smooth potential hill: φ(r) = φ0 / sqrt(r^2 + r0^2), slope |∇φ| = φ0 * r / (r^2 + r0^2)^(3/2)
+          // Peak slope occurs near r = r0/sqrt(2), decays smoothly outward -> steeper near centre, flatter far away!
+          var r0=38;
+          var denom=Math.pow(r*r+r0*r0, 1.5);
+          var slope= (r * 42000) / denom; // normalized ~0..1.4
+          var s=mode.v?1:-1; // +1 = E=-∇φ (downhill outward), -1 = +∇φ (uphill inward)
+          return [s*(dx/r)*slope, s*(dy/r)*slope, slope];
+        }
+        if(type==='divergence'){
+          // 2D point source/sink: E ∝ 1/r
+          var s2=mode.v?1:-1;
+          var mag=Math.min(1.6, 52/(r+18));
+          return [s2*(dx/r)*mag, s2*(dy/r)*mag, mag];
+        }
+        // Curl: solid-body rotation F = ω(-y, x) -> constant non-zero curl ∇×F = 2ω everywhere!
+        var Rmax=Math.min(W,H)*0.48+1;
+        var cmag=Math.min(1.3, (r/Rmax)*1.15);
+        return [-(dy/r)*cmag, (dx/r)*cmag, cmag];
+      }
+      function spawn(p){
+        if(type==='divergence'&&mode.v){var a0=Math.random()*6.283;p.x=cx+Math.cos(a0)*12;p.y=cy+Math.sin(a0)*12;}
+        else if(type==='divergence'){var a=Math.random()*6.283,R=Math.min(W,H)*.48;p.x=cx+Math.cos(a)*R;p.y=cy+Math.sin(a)*R;}
+        else if(type==='gradient'&&mode.v){var ag=Math.random()*6.283,rg=16+Math.random()*36;p.x=cx+Math.cos(ag)*rg;p.y=cy+Math.sin(ag)*rg;}
+        else if(type==='gradient'){var ag2=Math.random()*6.283,rg2=Math.min(W,H)*0.45+Math.random()*25;p.x=cx+Math.cos(ag2)*rg2;p.y=cy+Math.sin(ag2)*rg2;}
+        else{var a2=Math.random()*6.283,rr=22+Math.random()*Math.min(W,H)*.43;p.x=cx+Math.cos(a2)*rr;p.y=cy+Math.sin(a2)*rr;}
+        p.life=75+Math.random()*90;p.age=Math.random()*p.life;
+      }
+      for(var i=0;i<72;i++){var p={};spawn(p);parts.push(p);}
+      var tick=0,colF,colP,colPot,colC,colInk2;
+      function colors(){
+        colF=cssvar(cv,'--c-field'); colP=cssvar(cv,'--c-current');
+        colPot=cssvar(cv,'--c-pot'); colC=cssvar(cv,'--c-charge'); colInk2=cssvar(cv,'--ink2');
+      }
+      fit();colors();
+      function frame(){
+        tick++; if(tick%40===0)colors();
+        ctx.clearRect(0,0,W,H);
+
+        // For Gradient: draw real equipotential contours φ(r) = φ0 / sqrt(r^2 + r0^2) at equal Δφ intervals!
+        if(type==='gradient'){
+          var r0=38;
+          // Radial potential shading
+          var grad=ctx.createRadialGradient(cx,cy,4,cx,cy,Math.max(W,H)*0.55);
+          grad.addColorStop(0,colPot); grad.addColorStop(1,'transparent');
+          ctx.save(); ctx.globalAlpha=0.18; ctx.fillStyle=grad; ctx.fillRect(0,0,W,H); ctx.restore();
+          // Equal potential steps: φ/φ0 = 0.85, 0.70, 0.55, 0.40, 0.25 -> r = r0 * sqrt(1/lvl^2 - 1)
+          [0.85,0.70,0.55,0.40,0.28,0.20].forEach(function(lvl){
+            var rad=r0*Math.sqrt(1/(lvl*lvl)-1);
+            ctx.save(); ctx.strokeStyle=colPot; ctx.globalAlpha=0.35+lvl*0.35; ctx.lineWidth=1.2;
+            ctx.setLineDash([4,3]);
+            ctx.beginPath(); ctx.arc(cx,cy,rad,0,6.283); ctx.stroke();
+            ctx.restore();
+          });
+          // Legend label
+          ctx.fillStyle=colInk2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+          ctx.fillText(mode.v?'Showing E = −∇φ (downhill 電場)':'Showing +∇φ (uphill 梯度)',10,18);
+          ctx.textAlign='right'; ctx.fillStyle=colPot;
+          ctx.fillText('Dashed rings = equipotential contours 等高線',W-10,18);
+        }
+
+        // Field arrows on a grid, length scaled by true field magnitude!
+        var g=42;
+        for(var gx=g/2;gx<W;gx+=g)for(var gy=g/2;gy<H;gy+=g){
+          if(Math.hypot(gx-cx,gy-cy)<14)continue;
+          var v=field(gx,gy);
+          var len=Math.max(4, Math.min(18, v[2]*15));
+          arrow(ctx,gx,gy,v[0],v[1],len,colF);
+        }
+
+        // Moving particles with speed proportional to true field magnitude
+        for(var k=0;k<parts.length;k++){
+          var pt=parts[k], v2=field(pt.x,pt.y);
+          var sp=1.8;
+          var nx=pt.x+v2[0]*sp, ny=pt.y+v2[1]*sp;
+          ctx.strokeStyle=colP; ctx.globalAlpha=.9; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.moveTo(pt.x,pt.y); ctx.lineTo(nx,ny); ctx.stroke();
+          ctx.globalAlpha=1; ctx.fillStyle=colP;
+          ctx.beginPath(); ctx.arc(nx,ny,1.8,0,6.283); ctx.fill();
+          pt.x=nx; pt.y=ny; pt.age++;
+          var distC=Math.hypot(pt.x-cx,pt.y-cy);
+          var hitCenter=(distC<10)&&((type==='divergence'&&!mode.v)||(type==='gradient'&&!mode.v));
+          if(pt.age>pt.life||hitCenter||pt.x<-10||pt.x>W+10||pt.y<-10||pt.y>H+10)spawn(pt);
+        }
+
+        // Centre marker
+        ctx.fillStyle=(type==='divergence'&&!mode.v)?colF:(type==='gradient'?colPot:colC);
+        ctx.beginPath(); ctx.arc(cx,cy,5,0,6.283); ctx.fill();
+        if(type==='gradient'){
+          ctx.fillStyle='#fff'; ctx.font='bold 9px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+          ctx.fillText('φ',cx,cy+0.5);
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      window.addEventListener('resize',function(){fit();});
+      var btnS=cv.parentNode.querySelector('[data-toggle="srcsink"]');
+      if(btnS){btnS.onclick=function(){mode.v=mode.v?0:1;btnS.textContent=mode.v?'Show a sink (−) 匯':'Show a source (+) 源';parts.forEach(spawn);};}
+      var btnG=cv.parentNode.querySelector('[data-toggle="gradsign"]');
+      if(btnG){btnG.onclick=function(){mode.v=mode.v?0:1;btnG.textContent=mode.v?'Show ∇φ (uphill 梯度) instead':'Show E = −∇φ (downhill 電場) instead';parts.forEach(spawn);};}
+    });
+  };
+})();
+
+/* ============ Modules 1–4 Interactive Physics Labs ============ */
+(function(){
+  function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+  function pal(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    return {
+      dark:dark,
+      ink:css('--ink'), ink2:css('--ink2'), ink3:css('--ink3'),
+      paper:css('--paper'), paper2:css('--paper2'), paper3:css('--paper3'),
+      line:css('--line'), teal:css('--teal'), accent:css('--accent'), accent2:css('--accent2'),
+      pot:css('--c-pot'), charge:css('--c-charge'), current:css('--c-current'),
+      field:css('--c-field'), dist:css('--c-dist'), med:css('--c-med')
+    };
+  }
+  function arrow(ctx,x1,y1,x2,y2,col,lw,hs){
+    var dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+    if(len<2)return;
+    var a=Math.atan2(dy,dx);
+    hs=hs||6; lw=lw||1.6;
+    ctx.save();
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=lw;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-Math.cos(a-0.45)*hs,y2-Math.sin(a-0.45)*hs);
+    ctx.lineTo(x2-Math.cos(a+0.45)*hs,y2-Math.sin(a+0.45)*hs);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function makeLab(id,onFrame,opts){
+    var cv=document.getElementById(id);
+    if(!cv)return null;
+    var ctx=cv.getContext('2d');
+    var st={W:560,H:290,vis:true,t:0,cv:cv,ctx:ctx};
+    function fit(){
+      var r=cv.getBoundingClientRect();
+      if(r.width<10)return;
+      var DPR=Math.min(window.devicePixelRatio||1,2);
+      st.W=r.width; st.H=r.height;
+      cv.width=Math.round(r.width*DPR); cv.height=Math.round(r.height*DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      if(!opts || !opts.animate) onFrame(ctx,st.W,st.H,st.t,pal());
+    }
+    fit();
+    window.addEventListener('resize',fit);
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){st.vis=es[0].isIntersecting;},{threshold:0.05});
+      io.observe(cv);
+    }
+    if(opts && opts.animate){
+      function loop(){
+        if(st.vis){st.t+=0.016; onFrame(ctx,st.W,st.H,st.t,pal());}
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+    st.redraw=function(){onFrame(ctx,st.W,st.H,st.t,pal());};
+    return st;
+  }
+
+  /* ---- Lab 1.1: Sea of Electrons & Hollow Shell ---- */
+  function initLab11(){
+    var sl=document.getElementById('sl-m1-eext'); if(!sl)return;
+    var valE=document.getElementById('val-m1-eext'), modeLbl=document.getElementById('val-m1-cmode');
+    var roExt=document.getElementById('ro-m1-eext'), roInd=document.getElementById('ro-m1-eind'), roNet=document.getElementById('ro-m1-enet');
+    var mode='solid', probe={x:0.5,y:0.5,drag:false};
+    var electrons=[];
+    for(var i=0;i<56;i++) electrons.push({bx:Math.random(),by:Math.random(),ph:Math.random()*6.28});
+
+    var lab=makeLab('cv-m1-cond',function(ctx,W,H,t,c){
+      var E=parseFloat(sl.value);
+      ctx.clearRect(0,0,W,H);
+      // external field arrows background (only in solid metal mode)
+      if(mode==='solid' && Math.abs(E)>2){
+        var dir=E>0?1:-1, alpha=Math.min(0.45,Math.abs(E)/120+0.12);
+        ctx.save(); ctx.globalAlpha=alpha;
+        for(var y=32;y<H-20;y+=44){
+          for(var x=28;x<W-36;x+=78){
+            arrow(ctx,x,y,x+dir*34,y,c.field,1.6,5);
+          }
+        }
+        ctx.restore();
+      }
+      var cx=W*0.5, cy=H*0.5, bw=Math.min(W*0.54,280), bh=Math.min(H*0.64,170);
+      var bx=cx-bw/2, by=cy-bh/2;
+
+      if(mode==='solid'){
+        // Metal slab
+        ctx.fillStyle=c.paper3; ctx.strokeStyle=c.med; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,14); ctx.fill(); ctx.stroke();
+        // Positive lattice ions
+        var cols=7, rows=4;
+        for(var ix=0;ix<cols;ix++) for(var iy=0;iy<rows;iy++){
+          var lx=bx+bw*(ix+0.5)/cols, ly=by+bh*(iy+0.5)/rows;
+          ctx.fillStyle=c.charge; ctx.globalAlpha=0.35;
+          ctx.beginPath(); ctx.arc(lx,ly,5.5,0,6.28); ctx.fill();
+          ctx.globalAlpha=0.7; ctx.font='bold 9px Nunito Sans,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+          ctx.fillText('+',lx,ly+0.5);
+        }
+        ctx.globalAlpha=1;
+        // Free electrons drift opposite to E
+        var shift=-(E/100)*(bw*0.32);
+        electrons.forEach(function(e){
+          var ex=bx+16+e.bx*(bw-32)+shift+Math.sin(t*3+e.ph)*2.5;
+          ex=Math.max(bx+8,Math.min(bx+bw-8,ex));
+          var ey=by+14+e.by*(bh-28)+Math.cos(t*2.7+e.ph)*2.5;
+          ctx.fillStyle=c.field;
+          ctx.beginPath(); ctx.arc(ex,ey,3.3,0,6.28); ctx.fill();
+        });
+        // Surface charges
+        if(Math.abs(E)>5){
+          var nSurf=Math.max(2,Math.round(Math.abs(E)/16));
+          for(var s=0;s<nSurf;s++){
+            var sy=by+18+(bh-36)*(s+0.5)/nSurf;
+            var negX=E>0?bx+7:bx+bw-7, posX=E>0?bx+bw-7:bx+7;
+            ctx.font='bold 14px Nunito Sans,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillStyle=c.field; ctx.fillText('−',negX,sy);
+            ctx.fillStyle=c.charge; ctx.fillText('+',posX,sy);
+          }
+          // Induced counter-field arrow inside
+          arrow(ctx,cx+E*0.55,cy+bh*0.32,cx-E*0.55,cy+bh*0.32,c.accent2,2,6);
+          ctx.fillStyle=c.accent2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='center';
+          ctx.fillText('E_induced cancels E_ext',cx,cy+bh*0.32-12);
+        }
+        ctx.fillStyle=c.teal; ctx.font='700 14px Nunito Sans,sans-serif'; ctx.textAlign='center';
+        ctx.fillText('Inside Conductor: E_net = 0',cx,cy-8);
+      } else {
+        // Hollow shell (Feynman demo)
+        var R=Math.min(W,H)*0.34, Rin=R*0.65;
+        ctx.fillStyle=c.paper3; ctx.strokeStyle=c.med; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.arc(cx,cy,R,0,6.28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle=c.paper2;
+        ctx.beginPath(); ctx.arc(cx,cy,Rin,0,6.28); ctx.fill(); ctx.stroke();
+        // Outer surface charges only
+        for(var k=0;k<16;k++){
+          var a=k*6.283/16;
+          ctx.fillStyle=c.charge; ctx.font='bold 13px Nunito Sans,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+          ctx.fillText('+',cx+Math.cos(a)*(R+10),cy+Math.sin(a)*(R+10));
+        }
+        // Draggable probe
+        var px=probe.x*W, py=probe.y*H, dist=Math.hypot(px-cx,py-cy);
+        var inside=dist<Rin-2, onOuter=dist>=Rin-2 && dist<=R+18;
+        ctx.strokeStyle=c.teal; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+22,py-26); ctx.stroke();
+        ctx.fillStyle=onOuter?c.charge:c.teal; ctx.beginPath(); ctx.arc(px,py,7,0,6.28); ctx.fill();
+        ctx.fillStyle=c.ink; ctx.font='700 12px Nunito Sans,sans-serif'; ctx.textAlign='center';
+        var ptxt=inside?'Inside Cavity: 0 charge (No deflection)':onOuter?'Outer Surface: Picks up + charge! (Deflects)':'Free Space: Drag onto inner vs outer wall';
+        ctx.fillText(ptxt,px,py-34);
+        ctx.fillStyle=c.teal; ctx.font='700 13px Nunito Sans,sans-serif';
+        ctx.fillText('Hollow Cavity: E = 0, ρ = 0',cx,cy);
+      }
+    },{animate:true});
+
+    function sync(){
+      var E=parseFloat(sl.value);
+      valE.textContent=(E>0?'+':'')+E+' mV/mm';
+      roExt.textContent=(E>0?'+':'')+E;
+      roInd.textContent=(E>0?'-':(E<0?'+':''))+Math.abs(E);
+      roNet.textContent='0.00';
+      modeLbl.textContent=mode==='solid'?'Solid Metal 實心導體':'Hollow Shell 空心球殼';
+    }
+    sl.addEventListener('input',sync);
+    document.getElementById('seg-m1-cond').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      mode=b.dataset.mode;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      sync();
+    });
+    var cv=document.getElementById('cv-m1-cond');
+    function setProbe(e){
+      if(mode!=='shell')return;
+      var r=cv.getBoundingClientRect();
+      probe.x=Math.max(0.08,Math.min(0.92,(e.clientX-r.left)/r.width));
+      probe.y=Math.max(0.15,Math.min(0.9,(e.clientY-r.top)/r.height));
+    }
+    cv.addEventListener('pointerdown',function(e){probe.drag=true;setProbe(e);});
+    window.addEventListener('pointermove',function(e){if(probe.drag)setProbe(e);});
+    window.addEventListener('pointerup',function(){probe.drag=false;});
+    sync();
+  }
+
+  /* ---- Lab 1.2: Fractal Surface & Double Layer ---- */
+  function initLab12(){
+    var slR=document.getElementById('sl-m1-rough'), slG=document.getElementById('sl-m1-gap');
+    if(!slR)return;
+    var vR=document.getElementById('val-m1-rough'), vG=document.getElementById('val-m1-gap');
+    var roA=document.getElementById('ro-m1-area'), roC=document.getElementById('ro-m1-cap'), roZ=document.getElementById('ro-m1-z1k'), pillZ=document.getElementById('pill-m1-z');
+
+    var lab=makeLab('cv-m1-frac',function(ctx,W,H,t,c){
+      var rough=parseFloat(slR.value), gap=parseFloat(slG.value);
+      ctx.clearRect(0,0,W,H);
+      // Electrolyte background (top)
+      ctx.fillStyle=c.paper2; ctx.fillRect(0,0,W,H);
+      // Metal base (bottom) with fractal surface
+      var baseY=H*0.64, amp=(rough-1)*1.45;
+      ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,baseY);
+      var pts=[];
+      for(var x=0;x<=W;x+=4){
+        var y=baseY - amp*(0.45*Math.sin(x*0.045) + 0.32*Math.sin(x*0.13+1.2) + 0.23*Math.sin(x*0.31+2.5));
+        y=Math.max(46,Math.min(H-28,y));
+        pts.push([x,y]);
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H); ctx.closePath();
+      ctx.fillStyle=c.accent; ctx.globalAlpha=0.22; ctx.fill(); ctx.globalAlpha=1;
+      ctx.strokeStyle=c.accent; ctx.lineWidth=2.5; ctx.stroke();
+
+      // Double layer dashed boundary + ions
+      var gapPx=6+gap*11;
+      ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.teal; ctx.lineWidth=1.4;
+      ctx.beginPath();
+      pts.forEach(function(p,i){if(i===0)ctx.moveTo(p[0],p[1]-gapPx);else ctx.lineTo(p[0],p[1]-gapPx);});
+      ctx.stroke(); ctx.restore();
+
+      // Draw ions along contour (more roughness -> more ions!)
+      var step=Math.max(2,Math.round(14 - rough*0.28));
+      for(var i=2;i<pts.length-2;i+=step){
+        var px=pts[i][0], py=pts[i][1];
+        // negative charge on metal
+        ctx.fillStyle=c.field; ctx.beginPath(); ctx.arc(px,py+6,2.8,0,6.28); ctx.fill();
+        // positive ion in double layer
+        var jy=py-gapPx*0.55+Math.sin(t*2.5+i)*1.5;
+        ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(px,jy,3.3,0,6.28); ctx.fill();
+      }
+      // Labels
+      ctx.fillStyle=c.ink; ctx.font='700 12px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Electrolyte 電解質 (Na⁺, Cl⁻)',14,22);
+      ctx.fillStyle=c.teal; ctx.fillText('Electrical Double Layer (gap d = '+gap.toFixed(1)+' nm)',14,40);
+      ctx.fillStyle=c.accent; ctx.fillText('Electrode Tip 電極表面 (Gold / Pt-black)',14,H-12);
+    },{animate:true});
+
+    function sync(){
+      var r=parseFloat(slR.value), g=parseFloat(slG.value);
+      var cap=0.0353*r/g; // nF (tuned so r=15, g=1.0 -> 0.53 nF -> 300 kOhm at 1kHz)
+      var z1k=1/(2*Math.PI*1000*cap*1e-9)/1e3; // kOhm
+      vR.textContent=r+'×'; vG.textContent=g.toFixed(1)+' nm';
+      roA.textContent=r.toFixed(1)+'×';
+      roC.textContent=cap.toFixed(2)+' nF';
+      var lbl=z1k>=1000?(z1k/1000).toFixed(2)+' MΩ (High Noise)':Math.round(z1k)+' kΩ '+(z1k<50?'(Too Low / Short?)':z1k<=500?'(Ideal)':'(Acceptable)');
+      roZ.textContent=lbl;
+      pillZ.className='stat-pill '+(z1k>=1000?'bad':z1k<=500&&z1k>=50?'good':'warn');
+    }
+    slR.addEventListener('input',sync);
+    slG.addEventListener('input',sync);
+    sync();
+  }
+
+  /* ---- Lab 1.3: Bode Plot & Water-Tank ---- */
+  function initLab13(){
+    var slF=document.getElementById('sl-m1-freq'), slC=document.getElementById('sl-m1-bcap');
+    if(!slF)return;
+    var vF=document.getElementById('val-m1-freq'), vC=document.getElementById('val-m1-bcap');
+    var roF=document.getElementById('ro-m1-bfreq'), roZ=document.getElementById('ro-m1-bz'), roB=document.getElementById('ro-m1-band');
+
+    function getFreq(){return Math.pow(10, parseFloat(slF.value));} // 1 Hz to 20 kHz, 3.0 = exact 1000 Hz
+
+    var lab=makeLab('cv-m1-bode',function(ctx,W,H,t,c){
+      var fProbe=getFreq(), C=parseFloat(slC.value)*1e-9;
+      ctx.clearRect(0,0,W,H);
+      var padL=56, padR=20, padT=26, padB=38;
+      var pw=W-padL-padR, ph=H-padT-padB;
+      var fMin=1, fMax=20000, zMin=1e3, zMax=1e8;
+      function xOf(f){return padL+pw*(Math.log10(f)-Math.log10(fMin))/(Math.log10(fMax)-Math.log10(fMin));}
+      function yOf(z){var lz=Math.max(Math.log10(zMin),Math.min(Math.log10(zMax),Math.log10(z)));return padT+ph*(1-(lz-Math.log10(zMin))/(Math.log10(zMax)-Math.log10(zMin)));}
+
+      // Shaded bands: LFP (1-100 Hz) & Spike (300-6000 Hz)
+      ctx.fillStyle=c.accent2; ctx.globalAlpha=0.10;
+      ctx.fillRect(xOf(1),padT,xOf(100)-xOf(1),ph);
+      ctx.fillStyle=c.teal; ctx.globalAlpha=0.12;
+      ctx.fillRect(xOf(300),padT,xOf(6000)-xOf(300),ph);
+      ctx.globalAlpha=1;
+
+      ctx.font='600 10.5px Nunito Sans,sans-serif'; ctx.textAlign='center';
+      ctx.fillStyle=c.accent2; ctx.fillText('LFP (1–100 Hz)',(xOf(1)+xOf(100))/2,padT+14);
+      ctx.fillStyle=c.teal; ctx.fillText('Spike Band (300–6k Hz)',(xOf(300)+xOf(6000))/2,padT+14);
+
+      // Grid lines
+      ctx.strokeStyle=c.line; ctx.lineWidth=1;
+      [1,10,100,1000,10000].forEach(function(fv){
+        var x=xOf(fv);
+        ctx.beginPath(); ctx.moveTo(x,padT); ctx.lineTo(x,padT+ph); ctx.stroke();
+        ctx.fillStyle=c.ink2; ctx.fillText(fv>=1000?(fv/1000)+'k':fv+' Hz',x,H-14);
+      });
+      [1e4,1e5,1e6,1e7].forEach(function(zv){
+        var y=yOf(zv);
+        ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+pw,y); ctx.stroke();
+        ctx.fillStyle=c.ink2; ctx.textAlign='right';
+        ctx.fillText(zv>=1e6?(zv/1e6)+'MΩ':(zv/1e3)+'kΩ',padL-6,y+4);
+      });
+
+      // 1 kHz standard dashed line
+      var x1k=xOf(1000);
+      ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.accent; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(x1k,padT); ctx.lineTo(x1k,padT+ph); ctx.stroke(); ctx.restore();
+      ctx.fillStyle=c.accent; ctx.textAlign='left'; ctx.fillText('1 kHz standard',x1k+4,padT+30);
+
+      // Impedance curve |Z| = 1/(2*pi*f*C)
+      ctx.strokeStyle=c.field; ctx.lineWidth=2.8;
+      ctx.beginPath();
+      for(var i=0;i<=120;i++){
+        var f=Math.pow(10,Math.log10(fMin)+(i/120)*(Math.log10(fMax)-Math.log10(fMin)));
+        var z=1/(2*Math.PI*f*C);
+        var px=xOf(f), py=yOf(z);
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+
+      // Probe dot
+      var zProbe=1/(2*Math.PI*fProbe*C), px=xOf(fProbe), py=yOf(zProbe);
+      ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(px,py,6,0,6.28); ctx.fill();
+      ctx.strokeStyle=c.paper2; ctx.lineWidth=2; ctx.stroke();
+    },{animate:false});
+
+    function sync(){
+      var f=getFreq(), C=parseFloat(slC.value)*1e-9;
+      var z=1/(2*Math.PI*f*C);
+      var fStr=f>=1000?(f/1000).toFixed(2)+' kHz':Math.round(f)+' Hz';
+      var zStr=z>=1e6?(z/1e6).toFixed(2)+' MΩ':(z>=1e3?Math.round(z/1e3)+' kΩ':Math.round(z)+' Ω');
+      vF.textContent=fStr; vC.textContent=parseFloat(slC.value).toFixed(2)+' nF';
+      roF.textContent=fStr; roZ.textContent=zStr;
+      roB.textContent=f<=100?'LFP Band (1–100 Hz)':f<300?'Transition (100–300 Hz)':f<=6000?'Spike Band (300–6k Hz)':'High Freq (>6 kHz)';
+      lab.redraw();
+    }
+    slF.addEventListener('input',sync);
+    slC.addEventListener('input',sync);
+    document.getElementById('seg-m1-elec').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      slC.value=b.dataset.cap;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      sync();
+    });
+    sync();
+  }
+
+  /* ---- Lab 2.1: Conductive Ocean & 1/r Superposition ---- */
+  function initLab21(){
+    var cv=document.getElementById('cv-m2-ocean'); if(!cv)return;
+    var roR=document.getElementById('ro-m2-r'), roP=document.getElementById('ro-m2-phi'), roC=document.getElementById('ro-m2-cnt');
+    var sources=[{x:0.38,y:0.5,q:1}];
+    var tip={x:0.56,y:0.5,drag:false};
+
+    function setPreset(p){
+      if(p==='single') sources=[{x:0.38,y:0.5,q:1}];
+      else if(p==='pair') sources=[{x:0.33,y:0.46,q:1},{x:0.65,y:0.54,q:-1}];
+      else sources=[{x:0.28,y:0.4,q:1},{x:0.42,y:0.62,q:0.8},{x:0.55,y:0.35,q:-0.7},{x:0.70,y:0.58,q:1}];
+      updateReadout();
+    }
+
+    var lab=makeLab('cv-m2-ocean',function(ctx,W,H,t,c){
+      ctx.clearRect(0,0,W,H);
+      // Potential field heatmap on coarse grid
+      var step=10;
+      for(var x=0;x<W;x+=step){
+        for(var y=0;y<H;y+=step){
+          var phi=0;
+          for(var i=0;i<sources.length;i++){
+            var sx=sources[i].x*W, sy=sources[i].y*H;
+            var r=Math.hypot(x-sx,y-sy)+14;
+            phi += sources[i].q * 28 / r;
+          }
+          var a=Math.min(0.45,Math.abs(phi)*0.35);
+          ctx.fillStyle=phi>=0?c.charge:c.field;
+          ctx.globalAlpha=a;
+          ctx.fillRect(x,y,step,step);
+        }
+      }
+      ctx.globalAlpha=1;
+
+      // Current density field J = σE = -σ∇φ arrows on grid
+      var gstep=44;
+      for(var gx=gstep/2;gx<W;gx+=gstep){
+        for(var gy=gstep/2;gy<H;gy+=gstep){
+          var ex=0, ey=0;
+          for(var i=0;i<sources.length;i++){
+            var dx=gx-sources[i].x*W, dy=gy-sources[i].y*H;
+            var r2=dx*dx+dy*dy+220;
+            var r3=Math.pow(r2,1.5);
+            ex += sources[i].q * dx / r3;
+            ey += sources[i].q * dy / r3;
+          }
+          var mag=Math.hypot(ex,ey);
+          if(mag>1e-5){
+            var len=Math.min(16, Math.max(4, mag*6500));
+            ctx.save(); ctx.globalAlpha=0.5;
+            arrow(ctx,gx,gy,gx+(ex/mag)*len,gy+(ey/mag)*len,c.current,1.3,4);
+            ctx.restore();
+          }
+        }
+      }
+
+      // Animated ripple rings & source markers
+      sources.forEach(function(s,idx){
+        var sx=s.x*W, sy=s.y*H, col=s.q>0?c.charge:c.field;
+        for(var k=0;k<3;k++){
+          var rad=((t*28 + k*26 + idx*9)%78)+8;
+          ctx.strokeStyle=col; ctx.globalAlpha=Math.max(0,1-rad/86)*0.55; ctx.lineWidth=1.5;
+          ctx.beginPath(); ctx.arc(sx,sy,rad,0,6.28); ctx.stroke();
+        }
+        ctx.globalAlpha=1;
+        ctx.fillStyle=col; ctx.beginPath(); ctx.arc(sx,sy,8,0,6.28); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.font='bold 11px Nunito Sans,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(s.q>0?'+':'−',sx,sy+0.5);
+      });
+
+      // Electrode tip
+      var tx=tip.x*W, ty=tip.y*H;
+      ctx.strokeStyle=c.accent; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(tx+26,ty-34); ctx.lineTo(tx,ty); ctx.stroke();
+      ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(tx,ty,6.5,0,6.28); ctx.fill();
+      ctx.strokeStyle=c.paper2; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=c.ink; ctx.font='700 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Electrode Tip',tx+10,ty-14);
+    },{animate:true});
+
+    function updateReadout(){
+      var W=lab?lab.W:560, H=lab?lab.H:330;
+      var tx=tip.x*W, ty=tip.y*H, minR=9999, phi=0;
+      sources.forEach(function(s){
+        var rPx=Math.hypot(tx-s.x*W,ty-s.y*H);
+        var rUm=Math.max(10,rPx*0.8);
+        if(rUm<minR)minR=rUm;
+        phi += s.q * 5000 / rUm;
+      });
+      roR.textContent=sources.length?Math.round(minR)+' µm':'—';
+      roP.textContent=(phi>=0?'+':'')+Math.round(phi)+' µV';
+      roC.textContent=sources.length;
+    }
+
+    cv.addEventListener('pointerdown',function(e){
+      var r=cv.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/r.width, ny=(e.clientY-r.top)/r.height;
+      if(Math.hypot((nx-tip.x)*r.width,(ny-tip.y)*r.height)<24){tip.drag=true;return;}
+      // check if clicking existing source to remove
+      for(var i=0;i<sources.length;i++){
+        if(Math.hypot((nx-sources[i].x)*r.width,(ny-sources[i].y)*r.height)<16){
+          sources.splice(i,1); updateReadout(); return;
+        }
+      }
+      sources.push({x:nx,y:ny,q:e.shiftKey?-1:1});
+      updateReadout();
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!tip.drag)return;
+      var r=cv.getBoundingClientRect();
+      tip.x=Math.max(0.05,Math.min(0.95,(e.clientX-r.left)/r.width));
+      tip.y=Math.max(0.08,Math.min(0.92,(e.clientY-r.top)/r.height));
+      updateReadout();
+    });
+    window.addEventListener('pointerup',function(){tip.drag=false;});
+    document.getElementById('seg-m2-preset').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      setPreset(b.dataset.preset);
+    });
+    document.getElementById('btn-m2-clear').addEventListener('click',function(){
+      tip.x=0.56; tip.y=0.5; setPreset('single');
+    });
+    updateReadout();
+  }
+
+  /* ---- Lab 2.2: White-Matter Anisotropy ---- */
+  function initLab22(){
+    var slR=document.getElementById('sl-m2-ratio'), slA=document.getElementById('sl-m2-angle');
+    if(!slR)return;
+    var vR=document.getElementById('val-m2-ratio'), vA=document.getElementById('val-m2-angle');
+    var lab=makeLab('cv-m2-aniso',function(ctx,W,H,t,c){
+      var ratio=parseFloat(slR.value), ang=parseFloat(slA.value)*Math.PI/180;
+      ctx.clearRect(0,0,W,H);
+      var cx=W/2, cy=H/2;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang);
+      // Axon tracts
+      ctx.strokeStyle=c.med; ctx.globalAlpha=0.22; ctx.lineWidth=4;
+      for(var y=-H;y<=H;y+=22){
+        ctx.beginPath(); ctx.moveTo(-W,y); ctx.lineTo(W,y); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      // Stretched isopotential ellipses: x'^2/σ∥ + y'^2/σ⊥ = const => aspect ratio = √(σ∥/σ⊥)
+      var sx=Math.pow(ratio,0.25), sy=Math.pow(ratio,-0.25);
+      [28,52,80,112].forEach(function(r,idx){
+        ctx.strokeStyle=c.pot; ctx.globalAlpha=0.82-idx*0.16; ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.ellipse(0,0,r*sx,r*sy,0,0,6.28);
+        ctx.stroke();
+      });
+      ctx.globalAlpha=1;
+      ctx.restore();
+      ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(cx,cy,6,0,6.28); ctx.fill();
+      ctx.fillStyle=c.ink2; ctx.font='600 11.5px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Isopotential aspect ratio = √(σ∥/σ⊥) = '+Math.sqrt(ratio).toFixed(2)+'× (σ∥/σ⊥ = '+ratio.toFixed(1)+'×)',12,20);
+    },{animate:false});
+
+    function sync(){
+      vR.textContent=parseFloat(slR.value).toFixed(1)+'×';
+      vA.textContent=slA.value+'°';
+      lab.redraw();
+    }
+    slR.addEventListener('input',sync); slA.addEventListener('input',sync);
+    sync();
+  }
+
+  /* ---- Lab 2.3: The Listening Sphere ---- */
+  function initLab23(){
+    var slD=document.getElementById('sl-m2-dist'); if(!slD)return;
+    var vD=document.getElementById('val-m2-dist'), roS=document.getElementById('ro-m2-spk'), roL=document.getElementById('ro-m2-lfp');
+    var filt='raw', trace=[], phase=0;
+    for(var i=0;i<160;i++)trace.push(0);
+
+    var lab=makeLab('cv-m2-sphere',function(ctx,W,H,t,c){
+      var d=parseFloat(slD.value);
+      ctx.clearRect(0,0,W,H);
+      // Top half: Spatial view (Listening sphere: 100 µm = 48 px, 250 µm = 120 px)
+      var topH=H*0.56, cx=W*0.32, cy=topH*0.52;
+      ctx.fillStyle=c.teal; ctx.globalAlpha=0.08;
+      ctx.beginPath(); ctx.arc(cx,cy,120,0,6.28); ctx.fill();
+      ctx.fillStyle=c.charge; ctx.globalAlpha=0.11;
+      ctx.beginPath(); ctx.arc(cx,cy,48,0,6.28); ctx.fill();
+      ctx.globalAlpha=1;
+
+      ctx.strokeStyle=c.line; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.arc(cx,cy,48,0,6.28); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,120,0,6.28); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Electrode at center, nearby neuron at distance d
+      ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(cx,cy,5.5,0,6.28); ctx.fill();
+      var nx=cx+d*0.48, ny=cy;
+      ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(nx,ny,7,0,6.28); ctx.fill();
+      ctx.fillStyle=c.ink; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Electrode',cx-22,cy-12);
+      ctx.fillText('Neuron ('+Math.round(d)+' µm)',nx+10,ny+4);
+      ctx.fillStyle=c.ink2;
+      ctx.fillText('Near-field (<100 µm): Spikes',W*0.62,24);
+      ctx.fillText('Far-field (100–1000 µm): LFP',W*0.62,42);
+
+      // Bottom half: Live scrolling trace
+      var spkAmp=3300/(d*1.0);
+      var lfpAmp=42;
+      phase+=0.08;
+      var lfp=Math.sin(phase*0.5)*0.6+Math.sin(phase*0.23)*0.4;
+      var spk=((Math.floor(phase*1.6)%18)===0)?(Math.sin((phase*1.6%1)*Math.PI*2)):0;
+      var val=0;
+      if(filt==='raw') val=lfp*lfpAmp*0.35 + spk*spkAmp*0.55;
+      else if(filt==='spike') val=spk*spkAmp*0.75;
+      else val=lfp*lfpAmp*0.55;
+      val += (Math.random()-0.5)*3;
+      trace.push(val); if(trace.length>180)trace.shift();
+
+      var yBase=topH+(H-topH)*0.54;
+      ctx.strokeStyle=c.line; ctx.beginPath(); ctx.moveTo(14,topH+4); ctx.lineTo(W-14,topH+4); ctx.stroke();
+      ctx.strokeStyle=filt==='lfp'?c.pot:c.teal; ctx.lineWidth=2;
+      ctx.beginPath();
+      for(var i=0;i<trace.length;i++){
+        var tx=16+(i/(trace.length-1))*(W-32);
+        var ty=Math.max(topH+10,Math.min(H-10,yBase-trace[i]*0.55));
+        if(i===0)ctx.moveTo(tx,ty);else ctx.lineTo(tx,ty);
+      }
+      ctx.stroke();
+
+      roS.textContent=Math.round(spkAmp)+' µV';
+      roL.textContent=lfpAmp+' µV';
+    },{animate:true});
+
+    slD.addEventListener('input',function(){vD.textContent=slD.value+' µm';});
+    document.getElementById('seg-m2-filt').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      filt=b.dataset.filt;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    });
+  }
+
+  /* ---- Lab 3.1: Monopole vs Dipole ---- */
+  function initLab31(){
+    var slR=document.getElementById('sl-m3-r'), slA=document.getElementById('sl-m3-ang');
+    if(!slR)return;
+    var vR=document.getElementById('val-m3-r'), vA=document.getElementById('val-m3-ang');
+    var roM=document.getElementById('ro-m3-mono'), roD=document.getElementById('ro-m3-dip');
+    var kind='dip';
+
+    var lab=makeLab('cv-m3-dip',function(ctx,W,H,t,c){
+      var r=parseFloat(slR.value), ang=parseFloat(slA.value)*Math.PI/180;
+      ctx.clearRect(0,0,W,H);
+      // Left: 2D field visualization
+      var cx=W*0.28, cy=H*0.5;
+      if(kind==='mono'){
+        for(var k=3;k>=1;k--){
+          ctx.fillStyle=c.charge; ctx.globalAlpha=0.14;
+          ctx.beginPath(); ctx.arc(cx,cy,k*30,0,6.28); ctx.fill();
+        }
+        ctx.globalAlpha=1;
+        ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(cx,cy,8,0,6.28); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('+',cx,cy);
+      } else {
+        // Dipole (+ on right, - on left) + Zero-potential nodal plane at θ = ±90°
+        var d=16;
+        ctx.fillStyle=c.charge; ctx.globalAlpha=0.16;
+        ctx.beginPath(); ctx.ellipse(cx+24,cy,42,32,0,0,6.28); ctx.fill();
+        ctx.fillStyle=c.field;
+        ctx.beginPath(); ctx.ellipse(cx-24,cy,42,32,0,0,6.28); ctx.fill();
+        ctx.globalAlpha=1;
+        // Nodal plane (φ = 0)
+        ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.ink3; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(cx,20); ctx.lineTo(cx,H-20); ctx.stroke(); ctx.restore();
+        ctx.fillStyle=c.ink3; ctx.font='600 10px Nunito Sans,sans-serif'; ctx.textAlign='center';
+        ctx.fillText('φ = 0 (θ = ±90°)',cx,14);
+        ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(cx+d,cy,8,0,6.28); ctx.fill();
+        ctx.fillStyle=c.field; ctx.beginPath(); ctx.arc(cx-d,cy,8,0,6.28); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText('+',cx+d,cy+0.5); ctx.fillText('−',cx-d,cy+0.5);
+      }
+      // Probe position
+      var pr=r*0.32, px=cx+Math.cos(ang)*pr, py=cy+Math.sin(ang)*pr;
+      ctx.strokeStyle=c.ink3; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(px,py); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=c.teal; ctx.beginPath(); ctx.arc(px,py,6,0,6.28); ctx.fill();
+
+      // Right: Decay curve 1/r vs 1/r^2
+      var gx=W*0.56, gy=28, gw=W*0.40, gh=H-64;
+      ctx.strokeStyle=c.line; ctx.lineWidth=1;
+      ctx.strokeRect(gx,gy,gw,gh);
+      // Noise floor
+      var yNoise=gy+gh*(1-8/120);
+      ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.accent2;
+      ctx.beginPath(); ctx.moveTo(gx,yNoise); ctx.lineTo(gx+gw,yNoise); ctx.stroke(); ctx.restore();
+      ctx.fillStyle=c.accent2; ctx.font='600 10px Nunito Sans,sans-serif'; ctx.textAlign='right';
+      ctx.fillText('Noise floor (~8 µV)',gx+gw-4,yNoise-4);
+
+      function plotCurve(fn,col){
+        ctx.strokeStyle=col; ctx.lineWidth=2.3; ctx.beginPath();
+        for(var i=0;i<=80;i++){
+          var rr=30+(i/80)*320, val=Math.min(120,fn(rr));
+          var x=gx+(i/80)*gw, y=gy+gh*(1-val/120);
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      plotCurve(function(rr){return 100*(50/rr);},c.field);
+      plotCurve(function(rr){return 100*Math.pow(50/rr,2)*Math.abs(Math.cos(ang));},c.pot);
+
+      var curX=gx+((r-30)/320)*gw;
+      ctx.strokeStyle=c.teal; ctx.beginPath(); ctx.moveTo(curX,gy); ctx.lineTo(curX,gy+gh); ctx.stroke();
+      ctx.fillStyle=c.field; ctx.textAlign='left'; ctx.fillText('1/r Monopole',gx+6,gy+14);
+      ctx.fillStyle=c.pot; ctx.fillText('1/r² Dipole',gx+6,gy+28);
+    },{animate:false});
+
+    function sync(){
+      var r=parseFloat(slR.value), ang=parseFloat(slA.value)*Math.PI/180;
+      vR.textContent=r+' µm'; vA.textContent=slA.value+'°';
+      var m=100*(50/r), dSigned=100*Math.pow(50/r,2)*Math.cos(ang);
+      roM.textContent='+'+m.toFixed(1)+' µV';
+      roD.textContent=(dSigned>=0?'+':'')+dSigned.toFixed(1)+' µV';
+      lab.redraw();
+    }
+    slR.addEventListener('input',sync); slA.addEventListener('input',sync);
+    document.getElementById('seg-m3-type').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      kind=b.dataset.kind;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      lab.redraw();
+    });
+    sync();
+  }
+
+  /* ---- Lab 3.2: AP Current Dipole ---- */
+  function initLab32(){
+    var slX=document.getElementById('sl-m3-epos'), slY=document.getElementById('sl-m3-ey');
+    if(!slX)return;
+    var vX=document.getElementById('val-m3-epos'), vY=document.getElementById('val-m3-ey');
+    var playing=true, apX=0.2;
+
+    var lab=makeLab('cv-m3-ap',function(ctx,W,H,t,c){
+      if(playing){apX+=0.0045; if(apX>0.95)apX=0.05;}
+      ctx.clearRect(0,0,W,H);
+      var axY=H*0.35, axH=26;
+      // Axon membrane
+      ctx.fillStyle=c.paper3; ctx.strokeStyle=c.med; ctx.lineWidth=2;
+      ctx.fillRect(24,axY-axH/2,W-48,axH);
+      ctx.strokeRect(24,axY-axH/2,W-48,axH);
+
+      var sinkX=24+apX*(W-48), leadX=sinkX+56, trailX=sinkX-56;
+      // Intracellular axial currents (from active Na+ sink outward to adjacent membrane)
+      arrow(ctx,sinkX+8,axY,leadX-8,axY,c.current,2.4,6);
+      arrow(ctx,sinkX-8,axY,trailX+8,axY,c.current,2.0,5);
+      // Central Sink (inward Na+)
+      arrow(ctx,sinkX,axY-42,sinkX,axY-axH/2-2,c.field,2.6,6);
+      ctx.fillStyle=c.field; ctx.font='700 11px Nunito Sans,sans-serif'; ctx.textAlign='center';
+      ctx.fillText('⊖ Sink (Na⁺ in)',sinkX,axY-84);
+      // Leading Source (outward capacitive)
+      if(leadX<W-26){
+        arrow(ctx,leadX,axY-axH/2-2,leadX,axY-38,c.charge,2.2,5);
+        ctx.fillStyle=c.charge; ctx.fillText('⊕ Source',leadX+12,axY-56);
+        ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.current; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.moveTo(leadX,axY-40);
+        ctx.quadraticCurveTo((sinkX+leadX)/2,axY-72,sinkX,axY-44);
+        ctx.stroke(); ctx.restore();
+      }
+      // Trailing Source (outward K+)
+      if(trailX>26){
+        arrow(ctx,trailX,axY-axH/2-2,trailX,axY-38,c.charge,2.0,5);
+        ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=c.current; ctx.lineWidth=1.3;
+        ctx.beginPath(); ctx.moveTo(trailX,axY-40);
+        ctx.quadraticCurveTo((sinkX+trailX)/2,axY-70,sinkX,axY-44);
+        ctx.stroke(); ctx.restore();
+      }
+
+      // Recording electrode
+      var ex=24+(parseFloat(slX.value)/100)*(W-48), yDist=parseFloat(slY.value);
+      var ey=axY-axH/2-(yDist*0.65);
+      ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(ex,ey,6,0,6.28); ctx.fill();
+      ctx.fillStyle=c.ink; ctx.fillText('Electrode',ex,ey-12);
+
+      // Exact physical extracellular potential φ_ext(x_AP) = Σ I_k / r_k as AP propagates across axon!
+      // Calibrated so even at minimum yDist = 15 µm, trough never clips past bottom of canvas.
+      function phiAt(axPos){
+        var sx=24+axPos*(W-48), lx=sx+56, tx=sx-56;
+        var dy=yDist*0.75 + 10;
+        var rS=Math.hypot(ex-sx,dy), rL=Math.hypot(ex-lx,dy), rT=Math.hypot(ex-tx,dy);
+        return (0.5/rL - 1.0/rS + 0.5/rT);
+      }
+      var wy=H*0.60, gain=H*9.6;
+      ctx.strokeStyle=c.line; ctx.beginPath(); ctx.moveTo(24,wy); ctx.lineTo(W-24,wy); ctx.stroke();
+      ctx.strokeStyle=c.teal; ctx.lineWidth=2.3; ctx.beginPath();
+      for(var i=0;i<=150;i++){
+        var f=i/150, px=24+f*(W-48);
+        var py=wy - phiAt(f)*gain;
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+      // Live dot showing instantaneous recorded potential at current apX
+      var curPx=24+apX*(W-48), curPy=wy - phiAt(apX)*gain;
+      ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(curPx,curPy,5,0,6.28); ctx.fill();
+      ctx.fillStyle=c.ink2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Recorded V_ext(t) = Σ I_k / (4πσ r_k)  ·  Red dot = current AP position',26,H-12);
+    },{animate:true});
+
+    document.getElementById('btn-m3-play').addEventListener('click',function(){
+      playing=!playing;
+      this.textContent=playing?'❚❚ Pause 暫停':'▶ Play 播放';
+    });
+    slX.addEventListener('input',function(){vX.textContent=slX.value+'%';});
+    slY.addEventListener('input',function(){vY.textContent=slY.value+' µm';});
+  }
+
+  /* ---- Lab 3.3: Spike Sorting & Noise Floor ---- */
+  function initLab33(){
+    var s1=document.getElementById('sl-m3-n1'), s2=document.getElementById('sl-m3-n2'), s3=document.getElementById('sl-m3-n3');
+    if(!s1)return;
+    var v1=document.getElementById('val-m3-n1'), v2=document.getElementById('val-m3-n2'), v3=document.getElementById('val-m3-n3');
+    var r1=document.getElementById('ro-m3-n1'), r2=document.getElementById('ro-m3-n2'), r3=document.getElementById('ro-m3-n3');
+
+    var lab=makeLab('cv-m3-sort',function(ctx,W,H,t,c){
+      var d1=parseFloat(s1.value), d2=parseFloat(s2.value), d3=parseFloat(s3.value);
+      ctx.clearRect(0,0,W,H);
+      // Left: Spatial rings (exact scale: 100 µm = 32 px)
+      var cx=W*0.26, cy=H*0.5;
+      [100,200,300].forEach(function(um){
+        var rad=um*0.32;
+        ctx.strokeStyle=c.line; ctx.setLineDash([3,3]);
+        ctx.beginPath(); ctx.arc(cx,cy,rad,0,6.28); ctx.stroke();
+        ctx.fillStyle=c.ink3; ctx.font='600 9.5px Nunito Sans,sans-serif'; ctx.textAlign='center';
+        ctx.fillText(um+'µm',cx,cy-rad+10);
+      });
+      ctx.setLineDash([]);
+      ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(cx,cy,6,0,6.28); ctx.fill();
+      var neurons=[{d:d1,a:-0.5,col:c.teal,lbl:'A'},{d:d2,a:1.2,col:c.accent,lbl:'B'},{d:d3,a:2.7,col:c.accent2,lbl:'C'}];
+      neurons.forEach(function(n){
+        var nx=cx+Math.cos(n.a)*(n.d*0.32), ny=cy+Math.sin(n.a)*(n.d*0.32);
+        ctx.fillStyle=n.col; ctx.beginPath(); ctx.arc(nx,ny,7,0,6.28); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(n.lbl,nx,ny);
+      });
+
+      // Right: Spike Sorting Feature Space (PC1 vs PC2)
+      var px=W*0.56, py=24, pw=W*0.40, ph=H-48;
+      ctx.strokeStyle=c.line; ctx.strokeRect(px,py,pw,ph);
+      ctx.fillStyle=c.ink2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Spike Sorting Clusters (PC1 vs PC2)',px+6,py+15);
+      // Noise cloud at center-bottom
+      var ncx=px+pw*0.3, ncy=py+ph*0.75;
+      ctx.fillStyle=c.ink3; ctx.globalAlpha=0.35;
+      for(var i=0;i<24;i++){
+        var ox=(Math.sin(i*7.1)*18), oy=(Math.cos(i*5.3)*14);
+        ctx.beginPath(); ctx.arc(ncx+ox,ncy+oy,2.2,0,6.28); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      ctx.fillStyle=c.ink2; ctx.fillText('Noise (~8 µV)',ncx-24,ncy+24);
+
+      neurons.forEach(function(n,idx){
+        var amp=250000/(n.d*n.d); // 50um -> 100uV
+        var visible=amp>8;
+        var kcx=visible?(px+pw*(0.45+idx*0.20)):ncx;
+        var kcy=visible?(py+ph*(0.68-Math.min(0.5,amp/240))):ncy;
+        ctx.fillStyle=n.col; ctx.globalAlpha=visible?0.8:0.25;
+        for(var j=0;j<14;j++){
+          ctx.beginPath(); ctx.arc(kcx+Math.sin(j*3.1+idx)*10,kcy+Math.cos(j*4.7+idx)*9,3,0,6.28); ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      });
+    },{animate:false});
+
+    function sync(){
+      [[s1,v1,r1],[s2,v2,r2],[s3,v3,r3]].forEach(function(arr){
+        var d=parseFloat(arr[0].value), amp=250000/(d*d);
+        arr[1].textContent=d+' µm';
+        arr[2].textContent=amp.toFixed(1)+' µV '+(amp>10?'✓':amp>6?'⚠':'✗ buried');
+      });
+      lab.redraw();
+    }
+    s1.addEventListener('input',sync); s2.addEventListener('input',sync); s3.addEventListener('input',sync);
+    sync();
+  }
+
+  /* ---- Lab 4.1: Faraday's Law & Twisted Pair ---- */
+  function initLab41(){
+    var sl=document.getElementById('sl-m4-loop'); if(!sl)return;
+    var vL=document.getElementById('val-m4-loop'), roF=document.getElementById('ro-m4-flux'), roE=document.getElementById('ro-m4-emf'), pillE=document.getElementById('pill-m4-emf');
+    var wmode='loop', trace=[];
+    for(var i=0;i<160;i++)trace.push(0);
+
+    var lab=makeLab('cv-m4-faraday',function(ctx,W,H,t,c){
+      var val=parseFloat(sl.value);
+      ctx.clearRect(0,0,W,H);
+      // Top: Wire geometry in 60 Hz AC B-field (alternating ⊙ out and ⊗ in)
+      var topH=H*0.54, cy=topH*0.52;
+      var bSin=Math.sin(t*5);
+      var bAlpha=0.12+0.42*Math.abs(bSin);
+      ctx.strokeStyle=c.field; ctx.fillStyle=c.field; ctx.globalAlpha=bAlpha; ctx.lineWidth=1.2;
+      for(var bx=30;bx<W-20;bx+=46)for(var by=24;by<topH-16;by+=36){
+        ctx.beginPath(); ctx.arc(bx,by,5,0,6.28); ctx.stroke();
+        if(bSin>=0){
+          ctx.beginPath(); ctx.arc(bx,by,1.6,0,6.28); ctx.fill(); // ⊙ out of page
+        } else {
+          ctx.beginPath(); ctx.moveTo(bx-3,by-3); ctx.lineTo(bx+3,by+3);
+          ctx.moveTo(bx+3,by-3); ctx.lineTo(bx-3,by+3); ctx.stroke(); // ⊗ into page
+        }
+      }
+      ctx.globalAlpha=1;
+      ctx.fillStyle=c.field; ctx.font='600 10.5px Nunito Sans,sans-serif'; ctx.textAlign='right';
+      ctx.fillText('60 Hz AC B = 10 µT ('+(bSin>=0?'⊙ out':'⊗ in')+')',W-12,16);
+
+      var x0=40, x1=W-40;
+      if(wmode==='loop'){
+        var spread=10+val*0.55;
+        ctx.strokeStyle=c.charge; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.moveTo(x0,cy); ctx.quadraticCurveTo(W/2,cy-spread,x1,cy); ctx.stroke();
+        ctx.strokeStyle=c.ink2;
+        ctx.beginPath(); ctx.moveTo(x0,cy); ctx.quadraticCurveTo(W/2,cy+spread,x1,cy); ctx.stroke();
+      } else if(wmode==='twist'){
+        var twists=Math.max(2,Math.round(val*0.25));
+        ctx.lineWidth=2.4;
+        ctx.strokeStyle=c.charge; ctx.beginPath();
+        for(var i=0;i<=120;i++){
+          var p=i/120, px=x0+p*(x1-x0), py=cy+Math.sin(p*twists*Math.PI)*14;
+          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        ctx.strokeStyle=c.ink2; ctx.beginPath();
+        for(var j=0;j<=120;j++){
+          var p2=j/120, px2=x0+p2*(x1-x0), py2=cy-Math.sin(p2*twists*Math.PI)*14;
+          if(j===0)ctx.moveTo(px2,py2);else ctx.lineTo(px2,py2);
+        }
+        ctx.stroke();
+        // Alternating +Φ / -Φ cancellation labels
+        ctx.font='700 10px Nunito Sans,sans-serif'; ctx.textAlign='center';
+        var showN=Math.min(twists,10);
+        for(var m=0;m<showN;m++){
+          var lx=x0+((m+0.5)/twists)*(x1-x0);
+          ctx.fillStyle=(m%2===0)?c.charge:c.field;
+          ctx.fillText((m%2===0)?'+Φ':'−Φ',lx,cy-20);
+        }
+      } else {
+        // Coax
+        ctx.strokeStyle=c.teal; ctx.lineWidth=12; ctx.globalAlpha=0.35;
+        ctx.beginPath(); ctx.moveTo(x0,cy); ctx.lineTo(x1,cy); ctx.stroke();
+        ctx.globalAlpha=1;
+        ctx.strokeStyle=c.charge; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.moveTo(x0,cy); ctx.lineTo(x1,cy); ctx.stroke();
+      }
+
+      // Bottom: Oscilloscope (60 Hz hum + neural spike)
+      var humFrac=wmode==='loop'?(val/100):wmode==='twist'?Math.max(0.02,0.22*(1-val/110)):0.01;
+      var hum=Math.sin(t*14)*humFrac*42;
+      var spk=((Math.floor(t*2.5)%4)===0 && (t*2.5%1)<0.18)?Math.sin((t*2.5%1)/0.18*Math.PI*2)*24:0;
+      trace.push(hum+spk); if(trace.length>170)trace.shift();
+
+      var yBase=topH+(H-topH)*0.52;
+      ctx.strokeStyle=c.line; ctx.beginPath(); ctx.moveTo(16,topH); ctx.lineTo(W-16,topH); ctx.stroke();
+      ctx.strokeStyle=humFrac>0.25?c.accent2:c.teal; ctx.lineWidth=2;
+      ctx.beginPath();
+      for(var k=0;k<trace.length;k++){
+        var tx=16+(k/(trace.length-1))*(W-32), ty=yBase-trace[k];
+        if(k===0)ctx.moveTo(tx,ty);else ctx.lineTo(tx,ty);
+      }
+      ctx.stroke();
+      ctx.fillStyle=c.ink2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Oscilloscope: 60 Hz Hum + 50 µV Neural Spike',18,H-10);
+    },{animate:true});
+
+    function sync(){
+      var val=parseFloat(sl.value);
+      // Exact Faraday calculation: E_peak = 2*pi*f*B*A_eff (f=60 Hz, B=10 uT, A_max=200 cm^2 = 0.02 m^2)
+      var areaCm2=val*2.0; // 2 to 200 cm^2
+      var humFrac=wmode==='loop'?(val/100):wmode==='twist'?Math.max(0.015,0.22*(1-val/110)):0.01;
+      var effAreaM2=(wmode==='loop'?(areaCm2*1e-4):(0.02*humFrac));
+      var emfPeakUv=2*Math.PI*60*10e-6*effAreaM2*1e6; // uV peak
+      var emfPpUv=emfPeakUv*2; // uV peak-to-peak
+      vL.textContent=wmode==='loop'?(Math.round(areaCm2)+' cm²'):wmode==='twist'?(Math.max(2,Math.round(val*0.25))+' twists'):'Grounded Shield';
+      roF.textContent=Math.round(humFrac*100)+'%';
+      roE.textContent=emfPpUv.toFixed(1)+' µV_pp';
+      pillE.className='stat-pill '+(emfPpUv>40?'bad':emfPpUv>10?'warn':'good');
+    }
+    sl.addEventListener('input',sync);
+    document.getElementById('seg-m4-wire').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      wmode=b.dataset.wmode;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      sync();
+    });
+    sync();
+  }
+
+  /* ---- Lab 4.2: Transmission Line Reflection ---- */
+  function initLab42(){
+    var seg=document.getElementById('seg-m4-hs'); if(!seg)return;
+    var hs=false, pulseT=0;
+    var rZ1=document.getElementById('ro-m4-z1'), rGam=document.getElementById('ro-m4-gam'), rTx=document.getElementById('ro-m4-tx');
+    var pGam=document.getElementById('pill-m4-gam'), pTx=document.getElementById('pill-m4-tx');
+
+    var lab=makeLab('cv-m4-tline',function(ctx,W,H,t,c){
+      pulseT+=0.012; if(pulseT>1.4)pulseT=0;
+      ctx.clearRect(0,0,W,H);
+      var cy=H*0.52, mid=W*0.44;
+      // Electrode -> (Headstage) -> Cable
+      ctx.strokeStyle=c.med; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(30,cy); ctx.lineTo(mid,cy); ctx.stroke();
+      ctx.strokeStyle=c.teal; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.moveTo(mid,cy); ctx.lineTo(W-30,cy); ctx.stroke();
+
+      // Headstage box
+      ctx.fillStyle=hs?c.teal:c.paper3; ctx.strokeStyle=hs?c.teal:c.line; ctx.lineWidth=2;
+      ctx.fillRect(mid-30,cy-22,60,44); ctx.strokeRect(mid-30,cy-22,60,44);
+      ctx.fillStyle=hs?'#fff':c.ink2; ctx.font='700 10px Nunito Sans,sans-serif'; ctx.textAlign='center';
+      ctx.fillText(hs?'Headstage':'No HS',mid,cy-2);
+      ctx.font='600 8.5px Nunito Sans,sans-serif';
+      ctx.fillText(hs?'10GΩ→50Ω':'Direct',mid,cy+11);
+
+      // Wave packet
+      if(pulseT<0.5){
+        var wx=30+(pulseT/0.5)*(mid-30);
+        ctx.fillStyle=c.charge; ctx.beginPath(); ctx.arc(wx,cy-18,7,0,6.28); ctx.fill();
+      } else if(pulseT<1.0){
+        var f=(pulseT-0.5)/0.5;
+        if(!hs){
+          // Reflected back
+          var rx=mid-f*(mid-30);
+          ctx.fillStyle=c.accent2; ctx.beginPath(); ctx.arc(rx,cy+18,7,0,6.28); ctx.fill();
+          ctx.fillStyle=c.accent2; ctx.font='700 11px Nunito Sans,sans-serif'; ctx.fillText('Reflected! (Γ≈−1)',rx,cy+36);
+        } else {
+          // Transmitted forward
+          var tx=mid+f*(W-30-mid);
+          ctx.fillStyle=c.teal; ctx.beginPath(); ctx.arc(tx,cy-18,7,0,6.28); ctx.fill();
+          ctx.fillStyle=c.teal; ctx.font='700 11px Nunito Sans,sans-serif'; ctx.fillText('Matched! (Γ=0)',tx,cy-34);
+        }
+      }
+      ctx.fillStyle=c.ink2; ctx.font='600 11px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Electrode (1 MΩ)'+(hs?' → Z_in 10 GΩ':''),24,22);
+      ctx.textAlign='right';
+      ctx.fillText('Coax Cable (Z₀ = 50 Ω)',W-24,22);
+    },{animate:true});
+
+    function sync(){
+      rZ1.textContent=hs?'50 Ω (via HS)':'1 MΩ';
+      rGam.textContent=hs?'0.00':'−0.999';
+      rTx.textContent=hs?'100%':'0.01%';
+      pGam.className='stat-pill '+(hs?'good':'bad');
+      pTx.className='stat-pill '+(hs?'good':'bad');
+    }
+    seg.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      hs=b.dataset.hs==='on'; pulseT=0;
+      this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      sync();
+    });
+    document.getElementById('btn-m4-pulse').addEventListener('click',function(){pulseT=0;});
+    sync();
+  }
+
+  /* ---- Lab 4.3: Causal vs Zero-Phase Filter ---- */
+  function initLab43(){
+    var slFc=document.getElementById('sl-m4-fc'), slOrd=document.getElementById('sl-m4-ord');
+    if(!slFc)return;
+    var vFc=document.getElementById('val-m4-fc'), vOrd=document.getElementById('val-m4-ord');
+    var roS=document.getElementById('ro-m4-shift'), roD=document.getElementById('ro-m4-dist');
+
+    var lab=makeLab('cv-m4-filt',function(ctx,W,H,t,c){
+      var fc=parseFloat(slFc.value), ord=parseInt(slOrd.value,10);
+      ctx.clearRect(0,0,W,H);
+      var padL=30, padR=20, cy=H*0.54, scaleY=H*0.36;
+      ctx.strokeStyle=c.line; ctx.beginPath(); ctx.moveTo(padL,cy); ctx.lineTo(W-padR,cy); ctx.stroke();
+
+      function origSpike(ms){
+        // Realistic intracellular/extracellular-like spike centered at 0 ms
+        return -Math.exp(-ms*ms*2.8) + 0.35*Math.exp(-(ms-0.9)*(ms-0.9)*1.2);
+      }
+      var N=180, dt=4.5/N;
+      var raw=[];
+      for(var i=0;i<N;i++){var ms=-1.5+i*dt; raw.push(origSpike(ms));}
+
+      function hpPass(arr,rc){
+        var alpha=rc/(rc+dt), out=[arr[0]];
+        for(var i=1;i<arr.length;i++) out.push(alpha*(out[i-1]+arr[i]-arr[i-1]));
+        return out;
+      }
+      var rc=1000/(2*Math.PI*fc); // in ms
+      var causal=raw.slice();
+      for(var o=0;o<ord;o++) causal=hpPass(causal,rc);
+      // Zero-phase: forward + backward
+      var zp=raw.slice();
+      for(var o2=0;o2<Math.max(1,Math.floor(ord/2));o2++){
+        zp=hpPass(zp,rc);
+        zp=hpPass(zp.reverse(),rc).reverse();
+      }
+
+      function drawTrace(arr,col,dash,lw){
+        ctx.save(); if(dash)ctx.setLineDash([5,4]);
+        ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath();
+        for(var i=0;i<arr.length;i++){
+          var x=padL+(i/(arr.length-1))*(W-padL-padR);
+          var y=cy-arr[i]*scaleY;
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke(); ctx.restore();
+      }
+      drawTrace(raw,c.ink3,true,1.6);
+      drawTrace(causal,c.accent2,false,2.2);
+      drawTrace(zp,c.teal,false,2.4);
+
+      ctx.font='600 11.5px Nunito Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillStyle=c.ink3; ctx.fillText('--- Original Raw Spike',padL,20);
+      ctx.fillStyle=c.accent2; ctx.fillText('— Causal Filter (phase-shifted)',padL+150,20);
+      ctx.fillStyle=c.teal; ctx.fillText('— filtfilt() Zero-Phase',padL+350,20);
+
+      // Compute peak shift & draw vertical peak markers
+      var minIdxR=raw.indexOf(Math.min.apply(null,raw));
+      var minIdxC=causal.indexOf(Math.min.apply(null,causal));
+      var minIdxZ=zp.indexOf(Math.min.apply(null,zp));
+      var xPeakR=padL+(minIdxR/(N-1))*(W-padL-padR);
+      var xPeakC=padL+(minIdxC/(N-1))*(W-padL-padR);
+      ctx.save(); ctx.setLineDash([3,3]); ctx.lineWidth=1.2;
+      ctx.strokeStyle=c.ink3; ctx.beginPath(); ctx.moveTo(xPeakR,30); ctx.lineTo(xPeakR,H-16); ctx.stroke();
+      ctx.strokeStyle=c.accent2; ctx.beginPath(); ctx.moveTo(xPeakC,30); ctx.lineTo(xPeakC,H-16); ctx.stroke();
+      ctx.restore();
+      var shiftMs=(minIdxC-minIdxR)*dt;
+      var zpShiftMs=(minIdxZ-minIdxR)*dt;
+      roS.textContent=(shiftMs>=0?'+':'')+shiftMs.toFixed(2)+' ms (phase lead)';
+      var zpEl=document.getElementById('ro-m4-zpshift');
+      if(zpEl) zpEl.textContent=(Math.abs(zpShiftMs)<0.005?'0.00':(zpShiftMs>0?'+':'')+zpShiftMs.toFixed(2))+' ms';
+      roD.textContent=(fc>500||ord>=3)?'Severe Ringing':'Moderate';
+    },{animate:false});
+
+    function sync(){
+      vFc.textContent=slFc.value+' Hz';
+      vOrd.textContent=slOrd.value+(slOrd.value==='1'?'st':slOrd.value==='2'?'nd':slOrd.value==='3'?'rd':'th')+' order';
+      lab.redraw();
+    }
+    slFc.addEventListener('input',sync); slOrd.addEventListener('input',sync);
+    sync();
+  }
+
+  window.__initLabs=function(){
+    initLab11(); initLab12(); initLab13();
+    initLab21(); initLab22(); initLab23();
+    initLab31(); initLab32(); initLab33();
+    initLab41(); initLab42(); initLab43();
+  };
+})();
+
+/* ============ boot ============ */
+function __boot(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{
+      delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],
+      trust:true, strict:'ignore', throwOnError:false
+    });
+  }
+  if(window.__initChecks)__initChecks();
+  if(window.__initScrollSpy)__initScrollSpy();
+  if(window.__initFields)__initFields();
+  if(window.__initLabs)__initLabs();
+}
+window.addEventListener('load',__boot);
+</script>
+</body>
+</html>
