@@ -1,0 +1,8 @@
+# Copyrighted textbook PDFs — do NOT upload to GitHub
+Textbook/
+
+# macOS & Jupyter temporary files
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
